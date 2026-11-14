@@ -1,5 +1,6 @@
 """Offline KPP alignment and reviewed updates. Never fetches, pulls or configures remotes."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
@@ -225,15 +226,38 @@ def writer(root):
 def _validate(candidate, logs):
     checks = []
     env = {**os.environ, 'PYTHONPATH': str(candidate/'src'), 'PYTHONUTF8': '1'}
-    for name, command in [('combined-suite', [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-q']),
-                          ('kpp-doctor', [sys.executable, '-m', 'mantleos', 'kpp', 'doctor'])]:
-        result = subprocess.run(command, cwd=candidate, env=env, capture_output=True, timeout=1800)
+    modules = sorted(p.relative_to(candidate).with_suffix('').as_posix().replace('/', '.')
+                     for p in (candidate/'tests').rglob('test_*.py'))
+    if modules:
+        def run_module(mod):
+            return mod, subprocess.run([sys.executable, '-m', 'unittest', mod, '-q'],
+                                       cwd=candidate, env=env, capture_output=True, timeout=600)
+        with ThreadPoolExecutor(max_workers=min(6, os.cpu_count() or 4), thread_name_prefix='validate-test') as pool:
+            results = list(pool.map(run_module, modules))
+        chunks = []
+        rc = 0
+        for mod, res in results:
+            if res.returncode != 0:
+                rc = res.returncode
+            chunk = res.stdout + res.stderr
+            if chunk:
+                chunks.append(('=== ' + mod + ' ===\n').encode('utf-8') + chunk)
+        content = b'\n'.join(chunks)
+    else:
+        result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-q'],
+                                cwd=candidate, env=env, capture_output=True, timeout=1800)
+        rc = result.returncode
         content = result.stdout + result.stderr
-        (logs/(name+'.log')).write_bytes(content)
-        checks.append({'name': name, 'result': 'PASS' if result.returncode == 0 else 'FAIL',
+    (logs/'combined-suite.log').write_bytes(content)
+    checks.append({'name': 'combined-suite', 'result': 'PASS' if rc == 0 else 'FAIL',
+                   'log_sha256': sha(content), 'exit_code': rc})
+    if rc == 0:
+        result = subprocess.run([sys.executable, '-m', 'mantleos', 'kpp', 'doctor'],
+                                cwd=candidate, env=env, capture_output=True, timeout=1800)
+        content = result.stdout + result.stderr
+        (logs/'kpp-doctor.log').write_bytes(content)
+        checks.append({'name': 'kpp-doctor', 'result': 'PASS' if result.returncode == 0 else 'FAIL',
                        'log_sha256': sha(content), 'exit_code': result.returncode})
-        if result.returncode:
-            break
     return checks
 
 

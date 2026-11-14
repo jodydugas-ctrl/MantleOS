@@ -1,8 +1,10 @@
 """Explicit distributable source inventory; no credentials, state or Git history."""
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import shutil
 import uuid
 
 MANIFEST = 'PROJECT-FILES.json'
@@ -112,22 +114,56 @@ def reviewed_examples(root):
     return module.inventory(root)
 
 
-def collect(root):
+def _not_reparse(entry, name):
+    if entry.is_symlink() or (getattr(entry.stat(follow_symlinks=False), 'st_file_attributes', 0) & 0x400):
+        raise ProjectError('Source symlinks/reparse points are refused: ' + name)
+
+
+def _hash_one(item):
+    name, path = item
+    with path.open('rb') as stream:
+        return name, hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def _collect_with_inventory(root):
     root = Path(root).resolve()
-    result = reviewed_examples(root)
+    examples = reviewed_examples(root)
+    result = dict(examples)
     explicit_archives = (root/'archives/ARCHIVE-FILES.json').is_file()
     archive_root = root/'archives'
+    archive_files = {}
     if (not explicit_archives and archive_root.is_dir()
             and any(p.name not in ('README.md','index.json') for p in archive_root.iterdir())):
         raise ProjectError('Historical archive payloads require archives/ARCHIVE-FILES.json')
     if explicit_archives:
         from archive_inventory import inventory
-        result.update(inventory(root))
+        archive_files = inventory(root)
+        result.update(archive_files)
+    to_hash = []
     for name in sorted(ROOT_FILES):
         path = safe_path(root, name)
         if not path.is_file():
             raise ProjectError('Missing required project file: ' + name)
-        result[name] = sha(path.read_bytes())
+        to_hash.append((name, path))
+
+    def scan_tree(dirpath: Path, prefix: str):
+        with os.scandir(dirpath) as it:
+            entries = sorted(it, key=lambda e: e.name)
+        for entry in entries:
+            dname = entry.name
+            rel = prefix + '/' + dname
+            if entry.is_dir(follow_symlinks=False):
+                if dname in SKIP or dname.endswith('.egg-info'):
+                    continue
+                _not_reparse(entry, rel)
+                scan_tree(Path(entry.path), rel)
+            else:
+                _not_reparse(entry, rel)
+                if rel.startswith('examples/engrams/artifacts/'):
+                    continue
+                if entry.is_file(follow_symlinks=False) and allowed(rel):
+                    to_hash.append((rel, Path(entry.path)))
+
     for tree in sorted(TREES):
         if tree == 'archives' and explicit_archives:
             continue
@@ -135,17 +171,17 @@ def collect(root):
         if not folder.exists():
             continue
         safe_path(root, tree)
-        for parent, directories, files in os.walk(folder, followlinks=False):
-            directories[:] = sorted(n for n in directories if n not in SKIP and not n.endswith('.egg-info'))
-            for directory in directories:
-                safe_path(root, (Path(parent) / directory).relative_to(root).as_posix())
-            for filename in sorted(files):
-                name = (Path(parent) / filename).relative_to(root).as_posix()
-                if name.startswith('examples/engrams/artifacts/'):
-                    continue
-                if allowed(name):
-                    result[name] = sha(safe_path(root, name).read_bytes())
-    return dict(sorted(result.items()))
+        scan_tree(folder, tree)
+
+    with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 4), thread_name_prefix='project-sha') as pool:
+        for name, digest_hex in pool.map(_hash_one, to_hash):
+            result[name] = digest_hex
+    return dict(sorted(result.items())), archive_files, examples
+
+
+def collect(root):
+    collected, _, _ = _collect_with_inventory(root)
+    return collected
 
 
 def refresh(root):
@@ -161,13 +197,10 @@ def verify(root):
     value = read_json(Path(root) / MANIFEST)
     if value.get('schema') != 'mantle.project-files/1' or not isinstance(value.get('files'), dict):
         raise ProjectError('Unsupported project inventory')
-    archive_files = {}
-    if (Path(root)/'archives/ARCHIVE-FILES.json').is_file():
-        from archive_inventory import inventory
-        archive_files = inventory(root)
-    if any(not allowed(name) and name not in archive_files and name not in reviewed_examples(root) for name in value['files']):
+    collected, archive_files, examples = _collect_with_inventory(root)
+    if any(not allowed(name) and name not in archive_files and name not in examples for name in value['files']):
         raise ProjectError('Undistributable path in project inventory')
-    if value.get('source_digest') != digest(value['files']) or collect(root) != value['files']:
+    if value.get('source_digest') != digest(value['files']) or collected != value['files']:
         raise ProjectError('Project source drift; review changes and refresh the inventory')
     return value
 
@@ -178,9 +211,13 @@ def copy_project(root, output):
         raise ProjectError('Source export requires a new directory outside the project')
     value = verify(root)
     output.mkdir(parents=True)
+    created_dirs = {output}
     for name in (*value['files'], MANIFEST):
-        path = output / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(safe_path(root, name).read_bytes())
+        path = output.joinpath(*name.split('/'))
+        parent = path.parent
+        if parent not in created_dirs:
+            parent.mkdir(parents=True, exist_ok=True)
+            created_dirs.add(parent)
+        shutil.copyfile(root.joinpath(*name.split('/')), path)
     verify(output)
     return {'result': 'PASS', 'files': len(value['files']) + 1, 'source_digest': value['source_digest']}
