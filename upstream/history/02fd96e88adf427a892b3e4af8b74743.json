@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-14T23:24:55+00:00",
+  "authority": "Explicit local review",
+  "checks": [
+    {
+      "exit_code": 0,
+      "log_sha256": "d480ade9e139d89807dd3675e26980b19d7952b104c40e72d4f9addeaea1942b",
+      "name": "combined-suite",
+      "result": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "log_sha256": "338b63c52d2ff58c768a913804b24584176290d69db49d2c8f443739b1f6348d",
+      "name": "kpp-doctor",
+      "result": "PASS"
+    }
+  ],
+  "event": "VALIDATED_UPDATE_APPLIED",
+  "id": "02fd96e88adf427a892b3e4af8b74743",
+  "plan_sha256": "ca014ca78381995298e30eff1f5ea3ee8d8086fc03e63abb1f42b00d992a1980",
+  "previous_selection": "3197b03a575c2397ff895b0b3853b615cf08e3842c38ceb60c6b7ca141eb8221",
+  "schema": "mantle.kpp-update-event/1",
+  "selected_snapshot": {
+    "base_commit": "527183787402c2dcc2ad45529b2d651b6df63c1e",
+    "dirty": false,
+    "official_url": "https://github.com/jodydugas-ctrl/Kitchen-Party-Protocol",
+    "published_revision_verified": false,
+    "snapshot_kind": "local-committed-snapshot",
+    "version": "1.1.0a5"
+  },
+  "selection_digest": "afda62fe05a9b6c156692f77fb8663e24d8bdeb5d63dc8431d9e47d440f3b253"
+}
