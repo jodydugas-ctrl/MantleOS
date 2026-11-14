@@ -63,7 +63,7 @@
     },
     "src/mantleos/anchor_design.py": {
       "group": "implementation",
-      "sha256": "a98763f4ed553eac94849fb97c0cf7dfc01baf593c2e111f1131a5cdfa7bd4b2",
+      "sha256": "ffd1eba80b67b94048ba2b9d0013d8e0842368f007558e506ce59c8f74193f7d",
       "source": "src/mantleos/anchor_design.py"
     },
     "src/mantleos/anchor_engine/SOURCE-PINS.json": {
@@ -378,7 +378,7 @@
     },
     "src/mantleos/kpp/anchor.py": {
       "group": "implementation",
-      "sha256": "ba92e01ad4262cce47622ff9e963b6b2ef6e538a05fc2d72dea1f99a1e3f54d4",
+      "sha256": "09eeaf0a68efa55161d5afb387a82a5d5d540489c8c590dda1702c82b900af2f",
       "source": "src/mantleos/kpp/anchor.py"
     },
     "src/mantleos/kpp/artifacts.py": {
@@ -570,6 +570,11 @@
       "group": "implementation",
       "sha256": "beb65178ea04a7860397b8832c6597c179214efc06c9d7817739787152025a87",
       "source": "src/mantleos/kpp/resources/docs/ADAPTIVE-INTEGRATION.md"
+    },
+    "src/mantleos/kpp/resources/docs/ANCHOR-CODE-HANDOFF.md": {
+      "group": "implementation",
+      "sha256": "c4aa2d2eff126f9527482b90e970e536c37d6126065f799ba01310404426bf53",
+      "source": "src/mantleos/kpp/resources/docs/ANCHOR-CODE-HANDOFF.md"
     },
     "src/mantleos/kpp/resources/docs/ANCHOR-DECISION-BOOST.md": {
       "group": "implementation",
@@ -895,6 +900,11 @@
       "group": "implementation",
       "sha256": "e130a11d81e4af1bd21ee5d5ed10685b4d5fc0b5d5a1bab0cef2a6761fb34eff",
       "source": "src/mantleos/kpp/resources/examples/adaptive-reflex/task_agent.py"
+    },
+    "src/mantleos/kpp/resources/examples/anchor-design/Minimalist-Paint-MVP.html": {
+      "group": "implementation",
+      "sha256": "d517a4d9e88df57d0e75f872d8f210f930796c343966515a0208c88647b77b0e",
+      "source": "src/mantleos/kpp/resources/examples/anchor-design/Minimalist-Paint-MVP.html"
     },
     "src/mantleos/kpp/resources/examples/anchor-design/SimplePaint_4_Anchors.anchor.txt": {
       "group": "implementation",
@@ -3328,7 +3338,7 @@
     },
     "tests/kpp/test_anchor.py": {
       "group": "tests",
-      "sha256": "1bb7cecb35e685426be7e1cd7cc8a4f1cb270800d51f9d79b99800339458c8ac",
+      "sha256": "a864df6fd30c53ef15b425d5091c7f471ffe8a6fe7135cee08fc8e73d8328409",
       "source": "tests/test_anchor.py"
     },
     "tests/kpp/test_anchor_decision_boost.py": {
@@ -3338,7 +3348,7 @@
     },
     "tests/kpp/test_anchor_design.py": {
       "group": "tests",
-      "sha256": "74580906ea06149d69c9bde636002e840f6b2be8fb5cc88c9c6b0ecf4fe40353",
+      "sha256": "f2ceec444831822405f468ce1a47aa3c4cb1820bb7f709c47a249a5216479fdd",
       "source": "tests/test_anchor_design.py"
     },
     "tests/kpp/test_anchor_handoff.py": {
@@ -3647,10 +3657,10 @@
     "upstream/kpp-notices/THIRD-PARTY-NOTICES.md"
   ],
   "schema": "mantle.kpp-upstream/1",
-  "selection_digest": "06e2f1368afab9ed6f32b55aa464cf591870c787f769e131ab20753c3cd31be9",
-  "shared_source_digest": "d9854e39bad9a79afb05ef80ab36f998d634573c22a55875a9ee0b484152face",
+  "selection_digest": "3197b03a575c2397ff895b0b3853b615cf08e3842c38ceb60c6b7ca141eb8221",
+  "shared_source_digest": "842d76ade9f8b0776685e6999f434056ec846da279d7dff3f8782ee1ca62c2dd",
   "upstream": {
-    "base_commit": "0f41a413011ae46a631b06b0465fd81941acdf3b",
+    "base_commit": "7de31ed9358b376cbb61d888faa8d1b08b5c6750",
     "dirty": false,
     "official_url": "https://github.com/jodydugas-ctrl/Kitchen-Party-Protocol",
     "published_revision_verified": false,

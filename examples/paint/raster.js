@@ -1,4 +1,7 @@
 /* Mantle Paint: deterministic raster Body. Original project source. */
+/* @anchor N-CANVAS (Neutral): Own raster pixels, dimensions, clear/stamp mutations, and undo/redo History.
+ * @anchor WH-INTEGRITY (WhiteHole): Enforce bounds (MAX_PIXELS/MAX_SIDE), clipping, SHA-256 & FNV-1a verification.
+ * @anchor BH-INPUT / N-WINDOW: Bound at host UI layer (paint.js) via command routing and viewport presentation. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -29,6 +32,12 @@
     const bytes = typeof value==='string' ? new TextEncoder().encode(value) : value;
     if (!globalThis.crypto?.subtle) throw Error('Verified memory needs Web Crypto; drawing remains available');
     return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(v=>v.toString(16).padStart(2,'0')).join('');
+  }
+  function fnv1a(value) {
+    const bytes = typeof value==='string' ? new TextEncoder().encode(value) : value;
+    let h = 0x811c9dc5;
+    for (let i = 0; i < bytes.length; i++) h = Math.imul(h ^ bytes[i], 0x01000193);
+    return h >>> 0;
   }
   function b64(bytes) {
     if (typeof Buffer!=='undefined') return Buffer.from(bytes).toString('base64');
@@ -63,15 +72,29 @@
     clone() { return new Raster(this.w,this.h,'#ffffff',this.data); }
     get(x,y) {x=Math.floor(x);y=Math.floor(y);return x<0||y<0||x>=this.w||y>=this.h ? null : Array.from(this.data.subarray((y*this.w+x)*4,(y*this.w+x)*4+4));}
     put(x,y,c) {x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<this.w&&y<this.h)this.data.set(color(c),(y*this.w+x)*4);}
-    clear(c) {c=color(c);for(let n=0;n<this.data.length;n+=4)this.data.set(c,n);}
+    clear(c) {
+      const [r,g,b,a]=color(c), data=this.data;
+      for(let n=0;n<data.length;n+=4){data[n]=r;data[n+1]=g;data[n+2]=b;data[n+3]=a;}
+    }
     stamp(x,y,c,size=1,shape='square',replace=null) {
-      c=color(c);const match=replace?color(replace):null;
-      size=Math.max(1,Math.min(32,Math.round(size)));const lo=-Math.floor(size/2),hi=lo+size;
-      for(let j=lo;j<hi;j++)for(let i=lo;i<hi;i++) {
-        if(shape==='round' && (i+.5)**2+(j+.5)**2>(size/2)**2)continue;
-        if(shape==='slash' && Math.abs(i+j)>1)continue;
-        const old=this.get(x+i,y+j);
-        if(old&&(!match||old.slice(0,3).every((v,n)=>v===match[n])))this.put(x+i,y+j,c);
+      const [r,g,b,a]=color(c), match=replace?color(replace):null;
+      const w=this.w, h=this.h, data=this.data;
+      size=Math.max(1,Math.min(32,Math.round(size)));
+      const lo=-Math.floor(size/2), hi=lo+size, r2=(size/2)**2;
+      const gx0=Math.floor(x), gy0=Math.floor(y), px0=Math.round(x), py0=Math.round(y);
+      const jMin=Math.max(lo,-gy0,-py0), jMax=Math.min(hi,h-gy0,h-py0);
+      const iMin=Math.max(lo,-gx0,-px0), iMax=Math.min(hi,w-gx0,w-px0);
+      for(let j=jMin;j<jMax;j++) {
+        const gRow=(gy0+j)*w, pRow=(py0+j)*w, dy2=shape==='round'?(j+.5)**2:0;
+        for(let i=iMin;i<iMax;i++) {
+          if(shape==='round' && (i+.5)**2+dy2>r2)continue;
+          if(shape==='slash' && Math.abs(i+j)>1)continue;
+          const gIdx=(gRow+gx0+i)*4;
+          if(!match || (data[gIdx]===match[0]&&data[gIdx+1]===match[1]&&data[gIdx+2]===match[2])) {
+            const pIdx=(pRow+px0+i)*4;
+            data[pIdx]=r;data[pIdx+1]=g;data[pIdx+2]=b;data[pIdx+3]=a;
+          }
+        }
       }
     }
     line(x0,y0,x1,y1,c,size=1,shape='square',replace=null) {
@@ -180,6 +203,7 @@
       const stride=Math.ceil(w*(bits/8)/4)*4;if(offset<54||offset+stride*h>bytes.length)throw Error('Truncated BMP');
       const out=new Raster(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const n=offset+(rawH>0?h-1-y:y)*stride+x*(bits/8);out.put(x,y,[bytes[n+2],bytes[n+1],bytes[n],255]);}return out;
     }
+    fnv1a() { return fnv1a(this.data); }
   }
   class History {
     constructor(raster){this.items=[raster.clone()];this.index=0;}
@@ -204,5 +228,5 @@
     if(memory.events.length&&memory.events.at(-1).details.imageSha256!==image.sha256)throw Error('Image is detached from its experience');
     return {raster:new Raster(image.width,image.height,'#ffffff',bytes),memory};
   }
-  return {Raster,History,Memory,project,restore,hash,canonical,color,hex,palette,PRIMER,MAX_PIXELS,MAX_SIDE,imageDimensions};
+  return {Raster,History,Memory,project,restore,hash,fnv1a,canonical,color,hex,palette,PRIMER,MAX_PIXELS,MAX_SIDE,imageDimensions};
 });
