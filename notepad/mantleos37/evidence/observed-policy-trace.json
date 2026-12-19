@@ -1,0 +1,578 @@
+[
+  {
+    "inputs": [
+      "read",
+      "clean",
+      "no"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "read",
+      "clean",
+      "yes"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "read",
+      "dirty",
+      "no"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "read",
+      "dirty",
+      "yes"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "edit",
+      "clean",
+      "no"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "edit",
+      "clean",
+      "yes"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "edit",
+      "dirty",
+      "no"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "edit",
+      "dirty",
+      "yes"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "insert",
+      "clean",
+      "no"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "insert",
+      "clean",
+      "yes"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "insert",
+      "dirty",
+      "no"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "insert",
+      "dirty",
+      "yes"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "delete",
+      "clean",
+      "no"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "delete",
+      "clean",
+      "yes"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "delete",
+      "dirty",
+      "no"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "delete",
+      "dirty",
+      "yes"
+    ],
+    "output": "document"
+  },
+  {
+    "inputs": [
+      "undo",
+      "clean",
+      "no"
+    ],
+    "output": "history"
+  },
+  {
+    "inputs": [
+      "undo",
+      "clean",
+      "yes"
+    ],
+    "output": "history"
+  },
+  {
+    "inputs": [
+      "undo",
+      "dirty",
+      "no"
+    ],
+    "output": "history"
+  },
+  {
+    "inputs": [
+      "undo",
+      "dirty",
+      "yes"
+    ],
+    "output": "history"
+  },
+  {
+    "inputs": [
+      "redo",
+      "clean",
+      "no"
+    ],
+    "output": "history"
+  },
+  {
+    "inputs": [
+      "redo",
+      "clean",
+      "yes"
+    ],
+    "output": "history"
+  },
+  {
+    "inputs": [
+      "redo",
+      "dirty",
+      "no"
+    ],
+    "output": "history"
+  },
+  {
+    "inputs": [
+      "redo",
+      "dirty",
+      "yes"
+    ],
+    "output": "history"
+  },
+  {
+    "inputs": [
+      "new",
+      "clean",
+      "no"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "new",
+      "clean",
+      "yes"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "new",
+      "dirty",
+      "no"
+    ],
+    "output": "reject_discard"
+  },
+  {
+    "inputs": [
+      "new",
+      "dirty",
+      "yes"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "open",
+      "clean",
+      "no"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "open",
+      "clean",
+      "yes"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "open",
+      "dirty",
+      "no"
+    ],
+    "output": "reject_discard"
+  },
+  {
+    "inputs": [
+      "open",
+      "dirty",
+      "yes"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "save",
+      "clean",
+      "no"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "save",
+      "clean",
+      "yes"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "save",
+      "dirty",
+      "no"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "save",
+      "dirty",
+      "yes"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "save-as",
+      "clean",
+      "no"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "save-as",
+      "clean",
+      "yes"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "save-as",
+      "dirty",
+      "no"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "save-as",
+      "dirty",
+      "yes"
+    ],
+    "output": "files"
+  },
+  {
+    "inputs": [
+      "copy",
+      "clean",
+      "no"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "copy",
+      "clean",
+      "yes"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "copy",
+      "dirty",
+      "no"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "copy",
+      "dirty",
+      "yes"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "cut",
+      "clean",
+      "no"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "cut",
+      "clean",
+      "yes"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "cut",
+      "dirty",
+      "no"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "cut",
+      "dirty",
+      "yes"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "paste",
+      "clean",
+      "no"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "paste",
+      "clean",
+      "yes"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "paste",
+      "dirty",
+      "no"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "paste",
+      "dirty",
+      "yes"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "select-all",
+      "clean",
+      "no"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "select-all",
+      "clean",
+      "yes"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "select-all",
+      "dirty",
+      "no"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "select-all",
+      "dirty",
+      "yes"
+    ],
+    "output": "clipboard"
+  },
+  {
+    "inputs": [
+      "find",
+      "clean",
+      "no"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "find",
+      "clean",
+      "yes"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "find",
+      "dirty",
+      "no"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "find",
+      "dirty",
+      "yes"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "replace-one",
+      "clean",
+      "no"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "replace-one",
+      "clean",
+      "yes"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "replace-one",
+      "dirty",
+      "no"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "replace-one",
+      "dirty",
+      "yes"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "replace-all",
+      "clean",
+      "no"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "replace-all",
+      "clean",
+      "yes"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "replace-all",
+      "dirty",
+      "no"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "replace-all",
+      "dirty",
+      "yes"
+    ],
+    "output": "search"
+  },
+  {
+    "inputs": [
+      "unsupported",
+      "clean",
+      "no"
+    ],
+    "output": "reject"
+  },
+  {
+    "inputs": [
+      "unsupported",
+      "clean",
+      "yes"
+    ],
+    "output": "reject"
+  },
+  {
+    "inputs": [
+      "unsupported",
+      "dirty",
+      "no"
+    ],
+    "output": "reject"
+  },
+  {
+    "inputs": [
+      "unsupported",
+      "dirty",
+      "yes"
+    ],
+    "output": "reject"
+  }
+]

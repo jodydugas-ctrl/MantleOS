@@ -1,0 +1,33 @@
+# Native finite refinement of WH-COMMAND-GUARD; not a new design Anchor.
+# Routes are eligibility for further checks, not effect authorization.
+anchor NotepadCommandRoute 2.0
+input action read edit insert delete undo redo new open save save-as copy cut paste select-all find replace-one replace-all unsupported
+input dirty clean dirty
+input discard no yes
+states idle
+outputs document history files clipboard search reject reject_discard
+on * read * * -> document idle
+on * edit * * -> document idle
+on * insert * * -> document idle
+on * delete * * -> document idle
+on * undo * * -> history idle
+on * redo * * -> history idle
+on * new clean * -> files idle
+on * new dirty yes -> files idle
+on * new dirty no -> reject_discard idle
+on * open clean * -> files idle
+on * open dirty yes -> files idle
+on * open dirty no -> reject_discard idle
+on * save * * -> files idle
+on * save-as * * -> files idle
+on * copy * * -> clipboard idle
+on * cut * * -> clipboard idle
+on * paste * * -> clipboard idle
+on * select-all * * -> clipboard idle
+on * find * * -> search idle
+on * replace-one * * -> search idle
+on * replace-all * * -> search idle
+on * unsupported * * -> reject idle
+always * unsupported * * -> reject idle
+always * new dirty no -> reject_discard idle
+always * open dirty no -> reject_discard idle

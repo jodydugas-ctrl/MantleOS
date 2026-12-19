@@ -1,0 +1,8 @@
+[project]
+name = "mantle-reference-calculator"
+version = "0.1.0"
+description = "Reference calculator host with an opaque operation registry and text Face file"
+requires-python = ">=3.11"
+
+[project.scripts]
+calc-host = "app:main"

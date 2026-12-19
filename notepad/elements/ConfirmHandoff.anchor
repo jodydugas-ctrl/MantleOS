@@ -1,0 +1,9 @@
+anchor ConfirmHandoff 2.1
+input proposed Text
+input expected Index
+input observed Index
+input captured Tokens
+input current Tokens
+let fresh match/1 proposed expected observed
+let accepted match/1 fresh captured current
+output accepted

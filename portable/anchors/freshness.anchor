@@ -1,0 +1,17 @@
+anchor Freshness 2.0
+input internal yes no
+input face yes no
+input epoch_match yes no
+input face_eq_internal yes no
+input matches_expected yes no
+states idle
+outputs no_nerve unknown stale conflict shared_error verified
+on * no yes * * * -> no_nerve idle
+on * no no * * * -> unknown idle
+on * yes no * * * -> unknown idle
+on * yes yes no * * -> stale idle
+on * yes yes yes no * -> conflict idle
+on * yes yes yes yes no -> shared_error idle
+on * yes yes yes yes yes -> verified idle
+always * yes yes no * * -> stale *
+always * no yes * * * -> no_nerve *

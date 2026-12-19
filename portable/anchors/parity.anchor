@@ -1,0 +1,11 @@
+anchor Parity 2.0
+# Output the parity of every high seen since reset, including this sample.
+input x 0 1
+states even odd
+outputs 0 1
+budget 2 any
+on even 0 -> 0 even
+on even 1 -> 1 odd
+on odd 0 -> 1 odd
+on odd 1 -> 0 even
+always odd 0 -> 1 odd

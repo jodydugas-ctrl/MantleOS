@@ -1,0 +1,14 @@
+anchor RecordHistory 2.1
+input before Text
+input after Text
+input undo Pairs
+input redo Pairs
+input limit Index
+input expected Index
+input starting Index
+input observed Index
+let base match/1 before expected starting
+let next revision/1 base after starting
+let checked match/1 after next observed
+let recorded,remaining record/1 base checked undo redo limit
+output recorded remaining next

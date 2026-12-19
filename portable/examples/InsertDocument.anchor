@@ -1,0 +1,8 @@
+anchor InsertDocument 2.1
+input before Text
+input offset Index
+input text Text
+input current Index
+let after splice/1 before offset offset text
+let next revision/1 before after current
+output after next

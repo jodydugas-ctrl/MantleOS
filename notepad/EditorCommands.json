@@ -1,0 +1,617 @@
+{
+  "schema": "mantle.command-contract/2",
+  "scope": "Notepad 17 actions. Route, payload, history, plan, effect/commit grants and result type are executable guard inputs. Proposal and conditions document trusted owner internals, not a complete native application generator.",
+  "owners": {
+    "document": "N-DOCUMENT",
+    "history": "N-EDIT-HISTORY",
+    "files": "N-FILE-SESSION",
+    "clipboard": "N-CLIPBOARD-SELECTION",
+    "search": "N-SEARCH-REPLACE"
+  },
+  "payload_types": {
+    "Text": "exact str",
+    "Index": "exact int >= 0 (not bool)",
+    "Bool": "exact bool",
+    "Path": "exact str; path validation by file owner"
+  },
+  "commands": {
+    "read": {
+      "route": "document",
+      "payload": null,
+      "history": "unused",
+      "proposal": "ProjectDocument",
+      "commit": [],
+      "result": "DocumentSnapshot",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "out",
+            "snapshot"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "edit": {
+      "route": "document",
+      "payload": "Text",
+      "history": "optional",
+      "proposal": "ReplaceDocument; RecordHistory if bound",
+      "commit": [
+        "document",
+        "history-if-bound"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "valid",
+            "history-current"
+          ],
+          [
+            "out",
+            "replace-optional",
+            "payload"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "insert": {
+      "route": "document",
+      "payload": {
+        "offset": "Index",
+        "text": "Text"
+      },
+      "history": "optional",
+      "proposal": "InsertDocument; RecordHistory if bound",
+      "commit": [
+        "document",
+        "history-if-bound"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "valid",
+            "history-current"
+          ],
+          [
+            "out",
+            "insert-optional",
+            "offset",
+            "text"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "delete": {
+      "route": "document",
+      "payload": {
+        "start": "Index",
+        "end": "Index"
+      },
+      "history": "optional",
+      "proposal": "DeleteDocument; RecordHistory if bound",
+      "commit": [
+        "document",
+        "history-if-bound"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "valid",
+            "history-current"
+          ],
+          [
+            "out",
+            "delete-optional",
+            "start",
+            "end"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "undo": {
+      "route": "history",
+      "payload": null,
+      "history": "required",
+      "proposal": "UndoHistory",
+      "commit": [
+        "document",
+        "history"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "valid",
+            "history-current"
+          ],
+          [
+            "out",
+            "undo"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "redo": {
+      "route": "history",
+      "payload": null,
+      "history": "required",
+      "proposal": "RedoHistory",
+      "commit": [
+        "document",
+        "history"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "valid",
+            "history-current"
+          ],
+          [
+            "out",
+            "redo"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "new": {
+      "route": "files",
+      "payload": {
+        "discard": "Bool"
+      },
+      "history": "required",
+      "proposal": "ReplaceDocument; ResetHistory",
+      "commit": [
+        "document-clean",
+        "history-reset",
+        "file-association-clear"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "before",
+            "snapshot"
+          ],
+          [
+            "allowed",
+            "discard",
+            "before",
+            "discard"
+          ],
+          [
+            "out",
+            "new"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "open": {
+      "route": "files",
+      "payload": {
+        "path": "Path",
+        "discard": "Bool"
+      },
+      "history": "required",
+      "proposal": "ConfirmHandoff; ReplaceDocument; ResetHistory",
+      "commit": [
+        "document-clean",
+        "history-reset",
+        "file-association"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": "file-read",
+      "plan": {
+        "steps": [
+          [
+            "before",
+            "snapshot"
+          ],
+          [
+            "allowed",
+            "discard",
+            "before",
+            "discard"
+          ],
+          [
+            "target",
+            "path",
+            "path"
+          ],
+          [
+            "out",
+            "open",
+            "target"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "save": {
+      "route": "files",
+      "payload": null,
+      "history": "required",
+      "proposal": "ConfirmWrite; ConfirmDocument",
+      "commit": [
+        "document-baseline",
+        "file-association"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": "file-write",
+      "plan": {
+        "steps": [
+          [
+            "out",
+            "save"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "save-as": {
+      "route": "files",
+      "payload": {
+        "path": "Path",
+        "overwrite": "Bool"
+      },
+      "history": "required",
+      "proposal": "ConfirmWrite; ConfirmDocument",
+      "commit": [
+        "document-baseline",
+        "file-association"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": "file-write",
+      "plan": {
+        "steps": [
+          [
+            "target",
+            "path",
+            "path"
+          ],
+          [
+            "out",
+            "save-as",
+            "target",
+            "overwrite"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "copy": {
+      "route": "clipboard",
+      "payload": {
+        "start": "Index",
+        "end": "Index"
+      },
+      "history": "required",
+      "proposal": "SelectRange; ConfirmHandoff",
+      "commit": [],
+      "result": "DocumentSnapshot",
+      "effect": "clipboard-write",
+      "plan": {
+        "steps": [
+          [
+            "before",
+            "snapshot"
+          ],
+          [
+            "range",
+            "nonempty-range",
+            "before",
+            "start",
+            "end"
+          ],
+          [
+            "written",
+            "clipboard-write",
+            "before",
+            "range"
+          ],
+          [
+            "checked",
+            "handoff",
+            "empty",
+            "before"
+          ]
+        ],
+        "return": "before"
+      }
+    },
+    "cut": {
+      "route": "clipboard",
+      "payload": {
+        "start": "Index",
+        "end": "Index"
+      },
+      "history": "required",
+      "proposal": "SelectRange; ConfirmHandoff; DeleteDocument; RecordHistory",
+      "commit": [
+        "document",
+        "history"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": "clipboard-write",
+      "plan": {
+        "steps": [
+          [
+            "before",
+            "snapshot"
+          ],
+          [
+            "range",
+            "nonempty-range",
+            "before",
+            "start",
+            "end"
+          ],
+          [
+            "written",
+            "clipboard-write",
+            "before",
+            "range"
+          ],
+          [
+            "checked",
+            "handoff",
+            "empty",
+            "before"
+          ],
+          [
+            "out",
+            "delete-required",
+            "start",
+            "end"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "paste": {
+      "route": "clipboard",
+      "payload": {
+        "start": "Index",
+        "end": "Index"
+      },
+      "history": "required",
+      "proposal": "ConfirmHandoff; EditDocument; RecordHistory",
+      "commit": [
+        "document",
+        "history"
+      ],
+      "result": "DocumentSnapshot",
+      "effect": "clipboard-read",
+      "plan": {
+        "steps": [
+          [
+            "before",
+            "snapshot"
+          ],
+          [
+            "range",
+            "range",
+            "before",
+            "start",
+            "end"
+          ],
+          [
+            "inserted",
+            "clipboard-read"
+          ],
+          [
+            "checked",
+            "handoff",
+            "inserted",
+            "before"
+          ],
+          [
+            "out",
+            "replace-range",
+            "start",
+            "end",
+            "checked"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "select-all": {
+      "route": "clipboard",
+      "payload": null,
+      "history": "required",
+      "proposal": "SelectAll",
+      "commit": [],
+      "result": "SelectionRange",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "before",
+            "snapshot"
+          ],
+          [
+            "out",
+            "select-all",
+            "before"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "find": {
+      "route": "search",
+      "payload": {
+        "query": "Text",
+        "start": "Index",
+        "match_case": "Bool",
+        "wrap": "Bool",
+        "backwards": "Bool"
+      },
+      "history": "required",
+      "proposal": "FindLiteral",
+      "commit": [],
+      "result": "MatchRange|null",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "before",
+            "snapshot"
+          ],
+          [
+            "out",
+            "find",
+            "before",
+            "query",
+            "start",
+            "match_case",
+            "wrap",
+            "backwards"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "replace-one": {
+      "route": "search",
+      "payload": {
+        "query": "Text",
+        "replacement": "Text",
+        "start": "Index",
+        "end": "Index",
+        "match_case": "Bool"
+      },
+      "history": "required",
+      "proposal": "SelectRange; FindLiteral; ConfirmSelectedMatch; EditDocument; RecordHistory",
+      "commit": [
+        "document",
+        "history"
+      ],
+      "result": "ReplaceResult",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "before",
+            "snapshot"
+          ],
+          [
+            "match",
+            "selected-match",
+            "before",
+            "query",
+            "start",
+            "end",
+            "match_case"
+          ],
+          [
+            "valid",
+            "require-match",
+            "match"
+          ],
+          [
+            "after",
+            "replace-range",
+            "start",
+            "end",
+            "replacement"
+          ],
+          [
+            "out",
+            "replace-result",
+            "after",
+            "one"
+          ]
+        ],
+        "return": "out"
+      }
+    },
+    "replace-all": {
+      "route": "search",
+      "payload": {
+        "query": "Text",
+        "replacement": "Text",
+        "match_case": "Bool"
+      },
+      "history": "required",
+      "proposal": "ReplaceLiteral; ReplaceDocument; RecordHistory",
+      "commit": [
+        "document",
+        "history"
+      ],
+      "result": "ReplaceResult",
+      "effect": null,
+      "plan": {
+        "steps": [
+          [
+            "before",
+            "snapshot"
+          ],
+          [
+            "replacement_result",
+            "replace-all",
+            "before",
+            "query",
+            "replacement",
+            "match_case"
+          ],
+          [
+            "updated",
+            "first",
+            "replacement_result"
+          ],
+          [
+            "count",
+            "second",
+            "replacement_result"
+          ],
+          [
+            "after",
+            "replace-required",
+            "updated"
+          ],
+          [
+            "out",
+            "replace-result",
+            "after",
+            "count"
+          ]
+        ],
+        "return": "out"
+      }
+    }
+  },
+  "conditions": {
+    "all": "Captured EditorIntent, actual document owner; finite classification must agree with declared route. Required history and bound capability checked by route owner; optional history checked before mutation. No network effects. For record/reset edits, prepare document projection and native journal proposal before either owner commits; only serialized trusted owner calls, no concurrent transaction or rollback. History/owner identity and host-specific preconditions remain in existing owner paths.",
+    "new/open": "Finite dirty/discard policy; Open reads and decodes UTF-8 before revision/context agreement; New clears association; reset journal.",
+    "save/save-as": "Bound file session; Save requires association; absolute path, non-symlink regular destination, existing target requires overwrite grant, associated digest unchanged, destination folder exists. Write returns; readback digest and association agree; revision agrees before clean acknowledgement.",
+    "copy/cut/paste": "Bound clipboard and history; valid half-open codepoint range; copy/cut nonempty. Host write returns before cut; host plain-text read before paste. Recheck document snapshot and history before edit.",
+    "find/replace": "Nonempty literal query; valid range or start; flags exact bool; Replace One requires nonempty selection matching entire query under declared case mode; Replace All non-overlapping literal occurrences and count. No-op preserves redo. ConfirmSelectedMatch checks the already nonempty selected span against the native first/last match; the empty span is excluded by the caller.",
+    "undo/redo": "Bound current history and recorded text agreement; move latest pair and compute revision before committing."
+  },
+  "effect_observations": {
+    "file-read-returned": "Read completed; not proof of current file or accepted load.",
+    "file-replace-returned": "Host os.replace returned; not durability or readback proof.",
+    "clipboard-write-returned": "Host callback returned; not independent clipboard readback.",
+    "clipboard-read-returned": "Host callback returned valid text; not proof of current clipboard."
+  },
+  "rejection": "CommandRejected.observed_effects records known completed host calls on covered post-effect refusals. Empty does not prove no effect; failures may have unknown outcome. Nested operations retain their own outcomes. No rollback or concurrent atomicity promised."
+}

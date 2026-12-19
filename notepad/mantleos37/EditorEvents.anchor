@@ -1,0 +1,26 @@
+# Face event classification only; every command still requires its guard.
+anchor EditorEvents 2.0
+input event undo redo cut copy paste selectall z y shift-z c x v a control-insert shift-insert shift-delete virtual-copy virtual-cut virtual-paste unsupported
+states idle
+outputs undo redo cut copy paste select-all reject
+on * undo -> undo idle
+on * redo -> redo idle
+on * cut -> cut idle
+on * copy -> copy idle
+on * paste -> paste idle
+on * selectall -> select-all idle
+on * z -> undo idle
+on * y -> redo idle
+on * shift-z -> redo idle
+on * c -> copy idle
+on * x -> cut idle
+on * v -> paste idle
+on * a -> select-all idle
+on * control-insert -> copy idle
+on * shift-insert -> paste idle
+on * shift-delete -> cut idle
+on * virtual-copy -> copy idle
+on * virtual-cut -> cut idle
+on * virtual-paste -> paste idle
+on * unsupported -> reject idle
+always * unsupported -> reject *

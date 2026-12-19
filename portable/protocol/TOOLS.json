@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mantleos.local/protocol/TOOLS.json",
+  "title": "mantle_evidence",
+  "description": "Read-only bounded evidence query and deterministic contract comparison against a trusted Heart. Authority is always NONE. Input limit 8192 bytes; output limit 32768 bytes.",
+  "type": "object",
+  "oneOf": [
+    { "$ref": "#/$defs/brief" },
+    { "$ref": "#/$defs/find" },
+    { "$ref": "#/$defs/show" },
+    { "$ref": "#/$defs/resolve" },
+    { "$ref": "#/$defs/page" },
+    { "$ref": "#/$defs/fit" },
+    { "$ref": "#/$defs/route" },
+    { "$ref": "#/$defs/compare" }
+  ],
+  "$defs": {
+    "brief": {
+      "title": "mantle_evidence_brief",
+      "description": "Read current counts, phase, pending work, and gaps. No credentials or raw record text.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op"],
+      "properties": {
+        "op": { "const": "brief" }
+      }
+    },
+    "find": {
+      "title": "mantle_evidence_find",
+      "description": "Search command paths and structural labels. Returns up to 12 results.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "term"],
+      "properties": {
+        "op": { "const": "find" },
+        "term": { "type": "string", "minLength": 1, "maxLength": 256 }
+      }
+    },
+    "show": {
+      "title": "mantle_evidence_show",
+      "description": "Resolve one exact command path and follow its returned evidence number when present.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "path"],
+      "properties": {
+        "op": { "const": "show" },
+        "path": { "type": "string", "minLength": 1, "maxLength": 512 }
+      }
+    },
+    "resolve": {
+      "title": "mantle_evidence_resolve",
+      "description": "Inspect event metadata and selected receipt fields at an actual local sequence number.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "seq"],
+      "properties": {
+        "op": { "const": "resolve" },
+        "seq": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "page": {
+      "title": "mantle_evidence_page",
+      "description": "Freeze the current position (cut=0) or page through open duties and events at a fixed cut.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op"],
+      "properties": {
+        "op": { "const": "page" },
+        "cut": { "type": "integer", "minimum": 0, "default": 0 },
+        "after": { "type": "integer", "minimum": 0, "default": 0 },
+        "limit": { "type": "integer", "minimum": 1, "maximum": 50, "default": 10 }
+      }
+    },
+    "fit": {
+      "title": "mantle_evidence_fit",
+      "description": "Evaluate Anchor A (fit) on caller-supplied finding and needed boolean.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "finding", "needed"],
+      "properties": {
+        "op": { "const": "fit" },
+        "finding": {
+          "type": "string",
+          "enum": ["verified", "denied", "unavailable", "broken", "unknown", "absent"]
+        },
+        "needed": { "type": "boolean" }
+      }
+    },
+    "route": {
+      "title": "mantle_evidence_route",
+      "description": "Evaluate Anchor B (route) on caller-supplied gate, work, and role readiness flags.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "gate", "work", "one", "two"],
+      "properties": {
+        "op": { "const": "route" },
+        "gate": { "type": "string", "enum": ["deny", "hold", "allow"] },
+        "work": { "type": "string", "enum": ["reflex", "judge", "create"] },
+        "one": { "type": "boolean" },
+        "two": { "type": "boolean" }
+      }
+    },
+    "compare": {
+      "title": "mantle_evidence_compare",
+      "description": "Compare expected, internal result, and face observations with action and receipt freshness.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "expected", "result", "face", "action", "receipt"],
+      "properties": {
+        "op": { "const": "compare" },
+        "expected": { "type": ["integer", "number", "string", "boolean", "null"] },
+        "result": { "type": ["integer", "number", "string", "boolean", "null"] },
+        "face": { "type": ["integer", "number", "string", "boolean", "null"] },
+        "action": { "type": ["string", "integer", "null"] },
+        "receipt": { "type": ["string", "integer", "null"] }
+      }
+    }
+  }
+}

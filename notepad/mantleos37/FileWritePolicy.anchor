@@ -1,0 +1,18 @@
+# Eligibility only; actual digest, directory, grants and commit checks remain.
+anchor FileWritePolicy 2.0
+input target missing regular link other
+input overwrite no yes
+input associated no yes
+states idle
+outputs allow digest reject-link reject-type reject-overwrite reject-missing
+on * link * * -> reject-link idle
+on * other * * -> reject-type idle
+on * regular no * -> reject-overwrite idle
+on * regular yes yes -> digest idle
+on * regular yes no -> allow idle
+on * missing * yes -> reject-missing idle
+on * missing * no -> allow idle
+always * link * * -> reject-link idle
+always * other * * -> reject-type idle
+always * regular no * -> reject-overwrite idle
+always * missing * yes -> reject-missing idle

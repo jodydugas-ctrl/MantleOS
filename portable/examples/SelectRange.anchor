@@ -1,0 +1,6 @@
+anchor SelectRange 2.1
+input text Text
+input start Index
+input end Index
+let selected span/1 text start end
+output selected

@@ -1,0 +1,6 @@
+anchor ConfirmDocument 2.1
+input saved Text
+input expected Index
+input observed Index
+let accepted match/1 saved expected observed
+output accepted

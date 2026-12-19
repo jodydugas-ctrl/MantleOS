@@ -1,0 +1,9 @@
+anchor DeleteDocument 2.1
+input before Text
+input start Index
+input end Index
+input current Index
+zero empty Text
+let after splice/1 before start end empty
+let next revision/1 before after current
+output after next

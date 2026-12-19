@@ -1,0 +1,163 @@
+{
+  "prompt": "You are an Anchor logical interpreter, NOT a code runner. Do not execute code. Given the canonical Anchor meanings, the Gate rules, the COMPLETE known state, and one stimulus, predict the resulting state and observable response. Return JSON with outcome (PREDICTED_FROM_ANCHORS, REJECTED_BY_GATE, or UNDETERMINED), reason, updated state, action result and the Gate IDs applied. Host effects are SIMULATED, not real. Missing observations yield UNDETERMINED. Apply atomic mutation, revision, dirty, undo/redo, and rejection invariants. This is a blind interpretation task: do not use Python implementation source, a known answer, or executable tools.",
+  "sections": [
+    [
+      "CANONICAL TYPES:",
+      "anchor_definition_types"
+    ],
+    [
+      "SHARED SEMANTICS:",
+      "semantics"
+    ],
+    [
+      "STIMULUS PACKET:",
+      null
+    ]
+  ],
+  "host_profile": "VIRTUAL_ONLY: effects run in memory; no OS filesystem/clipboard effects",
+  "native_profile": "Anchor Code 2.0 finite command routing",
+  "errors": {
+    "reject-overwrite": "Virtual file exists; overwrite not approved",
+    "discard": "Unsaved changes: discard not confirmed",
+    "reject-missing": "Associated file is missing"
+  },
+  "range_results": {
+    "select-all": "selection",
+    "find": "match"
+  },
+  "controls": {
+    "new": [
+      "command",
+      "new",
+      "discard"
+    ],
+    "open": [
+      "pick"
+    ],
+    "save": [
+      "command",
+      "save"
+    ],
+    "saveas": [
+      "name",
+      "save-as"
+    ],
+    "download": [
+      "download"
+    ],
+    "undo": [
+      "event",
+      "undo"
+    ],
+    "redo": [
+      "event",
+      "redo"
+    ],
+    "copy": [
+      "event",
+      "copy",
+      "range"
+    ],
+    "cut": [
+      "event",
+      "cut",
+      "range"
+    ],
+    "paste": [
+      "event",
+      "paste",
+      "range"
+    ],
+    "selectall": [
+      "event",
+      "selectall"
+    ],
+    "find": [
+      "command",
+      "find",
+      "find"
+    ],
+    "replace": [
+      "command",
+      "replace-one",
+      "one"
+    ],
+    "replaceall": [
+      "command",
+      "replace-all",
+      "all"
+    ],
+    "reset": [
+      "reset"
+    ],
+    "packet": [
+      "packet"
+    ]
+  },
+  "shortcuts": {
+    "z": [
+      "event",
+      "z"
+    ],
+    "shift-z": [
+      "event",
+      "shift-z"
+    ]
+  },
+  "confirm": {
+    "discard": "Discard unsaved virtual changes?",
+    "overwrite": "Overwrite the existing virtual file?",
+    "reset": "Reset the entire virtual Notepad session?"
+  },
+  "upload_prefix": "/virtual/",
+  "suggestion": "/virtual/notes.txt",
+  "initial": "Hello, Anchor!",
+  "labels": {
+    "new": "New",
+    "open": "Open",
+    "save": "Save",
+    "saveas": "Save As",
+    "download": "Download text",
+    "undo": "↶ Undo",
+    "redo": "↷ Redo",
+    "copy": "Copy",
+    "cut": "Cut",
+    "paste": "Paste",
+    "selectall": "Select all",
+    "find": "Find next",
+    "replace": "Replace selection",
+    "replaceall": "Replace all",
+    "packet": "Copy LLM stimulus packet",
+    "reset": "Reset demo"
+  },
+  "payloads": {
+    "discard": {
+      "discard": "$dirty"
+    },
+    "range": {
+      "start": "$start",
+      "end": "$end"
+    },
+    "find": {
+      "query": "$query",
+      "match_case": "$case",
+      "start": "$end",
+      "wrap": true,
+      "backwards": false
+    },
+    "one": {
+      "query": "$query",
+      "match_case": "$case",
+      "replacement": "$replacement",
+      "start": "$start",
+      "end": "$end"
+    },
+    "all": {
+      "query": "$query",
+      "match_case": "$case",
+      "replacement": "$replacement"
+    }
+  },
+  "draft_action": "edit",
+  "upload_action": "open"
+}

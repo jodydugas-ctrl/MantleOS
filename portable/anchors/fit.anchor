@@ -1,0 +1,17 @@
+anchor Fit 2.0
+input finding verified denied unavailable broken unknown absent
+input needed yes no
+states idle
+outputs reuse refuse defer repair inspect propose stop
+on * denied * -> refuse idle
+on * verified yes -> reuse idle
+on * unavailable yes -> defer idle
+on * broken yes -> repair idle
+on * unknown yes -> inspect idle
+on * absent yes -> propose idle
+on * verified no -> stop idle
+on * unavailable no -> stop idle
+on * broken no -> stop idle
+on * unknown no -> stop idle
+on * absent no -> stop idle
+always * denied * -> refuse *

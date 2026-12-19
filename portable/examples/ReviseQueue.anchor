@@ -1,0 +1,11 @@
+anchor ReviseQueue 2.1
+input queue Tokens
+input start Index
+input end Index
+input replacement Tokens
+input next_start Index
+input next_end Index
+input next_replacement Tokens
+let revised splice/1 queue start end replacement
+let final splice/1 revised next_start next_end next_replacement
+output final

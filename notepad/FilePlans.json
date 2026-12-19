@@ -1,0 +1,5 @@
+{"schema":"mantleos.file-plans/1","plans":{
+"new":{"grants":["document-clean","history-reset","file-association-clear"],"plan":{"steps":[["loaded","load-clean","empty"],["out","associate","loaded","none","none"]],"return":"out"}},
+"open":{"grants":["file-read","document-clean","history-reset","file-association"],"plan":{"steps":[["before","snapshot"],["captured","context","before"],["data","read","path"],["text","decode","data"],["digest","digest","data"],["accepted","confirm-open","text","before","captured"],["loaded","load-clean","accepted"],["out","associate","loaded","path","digest"]],"return":"out"}},
+"write":{"grants":["file-write","document-baseline","file-association"],"plan":{"steps":[["before","snapshot"],["captured","association"],["data","encode","before"],["checked","authorize-write","path","overwrite","captured"],["written","replace","checked","data"],["observed","readback","written","data"],["association","confirm-write","written","data","observed","captured"],["saved","acknowledge","before"],["out","associate-pair","saved","association"]],"return":"out"}}
+}}

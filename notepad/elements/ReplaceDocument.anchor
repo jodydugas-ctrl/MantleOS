@@ -1,0 +1,6 @@
+anchor ReplaceDocument 2.1
+input before Text
+input text Text
+input current Index
+let next revision/1 before text current
+output text next

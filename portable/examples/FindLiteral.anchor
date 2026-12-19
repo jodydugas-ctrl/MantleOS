@@ -1,0 +1,9 @@
+anchor FindLiteral 2.1
+input text Text
+input query Text
+input start Index
+input case Index
+input wrap Index
+input backwards Index
+let first,last find/1 text query start case wrap backwards
+output first last

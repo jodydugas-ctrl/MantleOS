@@ -1,0 +1,9 @@
+anchor ConfirmSelectedMatch 2.1
+input selected Text
+input first Index
+input last Index
+zero zero Index
+let length extent/1 selected
+let started match/1 selected first zero
+let accepted match/1 started last length
+output accepted

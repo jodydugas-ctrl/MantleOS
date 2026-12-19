@@ -1,0 +1,12 @@
+anchor UndoHistory 2.1
+input source Pairs
+input destination Pairs
+input limit Index
+input current Text
+input expected Index
+input observed Index
+let remaining,moved,before,after transfer/1 source destination limit
+let fresh match/1 before expected observed
+let target match/1 fresh after current
+let next revision/1 current target observed
+output remaining moved target next

@@ -1,0 +1,9 @@
+anchor ConfirmWrite 2.1
+input path Text
+input expected Text
+input observed Text
+input captured Tokens
+input current Tokens
+let digest match/1 expected expected observed
+let association match/1 path captured current
+output association digest

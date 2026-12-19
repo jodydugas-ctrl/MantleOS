@@ -1,0 +1,7 @@
+anchor ReplaceLiteral 2.1
+input text Text
+input query Text
+input replacement Text
+input case Index
+let updated,count replace/1 text query replacement case
+output updated count

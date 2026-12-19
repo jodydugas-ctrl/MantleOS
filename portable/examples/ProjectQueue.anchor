@@ -1,0 +1,7 @@
+anchor ProjectQueue 2.1
+input text Tokens
+input baseline Tokens
+input current Index
+input zero Index
+let dirty revision/1 baseline text zero
+output text current dirty

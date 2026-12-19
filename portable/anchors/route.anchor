@@ -1,0 +1,16 @@
+anchor Route 2.0
+input gate deny hold allow
+input work reflex judge create
+input one ready down
+input two ready down
+states idle
+outputs DENY HOLD LOCAL BODY_CALL MIND_CALL
+on * deny * * * -> DENY idle
+on * hold * * * -> HOLD idle
+on * allow reflex * * -> LOCAL idle
+on * allow judge ready * -> BODY_CALL idle
+on * allow judge down * -> HOLD idle
+on * allow create * ready -> MIND_CALL idle
+on * allow create * down -> HOLD idle
+always * deny * * * -> DENY *
+always * hold * * * -> HOLD *

@@ -1,0 +1,9 @@
+anchor EditDocument 2.1
+input before Text
+input start Index
+input end Index
+input replacement Text
+input revision Index
+let after splice/1 before start end replacement
+let next revision/1 before after revision
+output after next

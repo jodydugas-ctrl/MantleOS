@@ -1,0 +1,11 @@
+anchor Remember 2.0
+# Hold the first observed high until reset.
+input x 0 1
+states clear seen
+outputs 0 1
+supply high
+budget 1 any
+on clear 0 -> 0 clear
+on clear 1 -> 1 seen
+on seen * -> 1 seen
+always seen * -> 1 seen

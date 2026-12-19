@@ -1,0 +1,4226 @@
+{
+  "hermes_commit": "08b86d163caedc53e3ac051a9b493c5ea152260b",
+  "heart_sha256": "b4e9174eb980fe5f92a6a1c05335865d7f06f4685d5a9d961f65c03d0dbc0f01",
+  "broker_sha256": "fb848ea8144c40dc070e4a54842695e72e82d0c4cff7d929fa6d50ec8cd00118",
+  "phase_a_baseline": {
+    "help": {
+      "returncode": 0,
+      "elapsed_ms": 1562.74
+    },
+    "version": {
+      "returncode": 0,
+      "elapsed_ms": 393.3
+    },
+    "status": {
+      "returncode": 0,
+      "elapsed_ms": 4396.46
+    },
+    "config_show": {
+      "returncode": 0,
+      "elapsed_ms": 984.26
+    },
+    "plugins_list": {
+      "returncode": 0,
+      "elapsed_ms": 1230.99
+    },
+    "skills_list": {
+      "returncode": 0,
+      "elapsed_ms": 1534.38
+    },
+    "invalid_flag": {
+      "returncode": 2,
+      "elapsed_ms": 1056.33
+    }
+  },
+  "phase_b_autonomize": {
+    "appai_created": true,
+    "heart_version": "3.6.0-tensor-geometry",
+    "genesis_core_sha256": "ca9ac481c9c67b47a07b7a2faaf967e3a9a3267dbc22be5d090719be4796d0f6",
+    "nest": "$HERMES_REPO",
+    "project_name": "hermes-agent",
+    "host_revision": "rev-ee3b685087678994",
+    "install": {
+      "ok": true,
+      "mode": "BUILD",
+      "scope": "$HERMES_REPO",
+      "revision": "rev-ee3b685087678994",
+      "brain_pin": "815b813c28bf3854403024affffe67d4eee26479326c422e2c343f3227d78840",
+      "contracts": {
+        "fit_cases": 12,
+        "route_cases": 36,
+        "freshness_cases": 32,
+        "startle_cases": 16,
+        "verified": true
+      },
+      "site_counts": {
+        "S": 4826,
+        "M": 4826,
+        "G": 974,
+        "complete_within_scope": false
+      },
+      "nest_binding": {
+        "bound": true,
+        "status": "BOUND_OK",
+        "bound_path": "$HERMES_REPO",
+        "current_path": "$HERMES_REPO",
+        "path_match": true,
+        "deps_match": true,
+        "dependency_fingerprint": "73670edbfd9588a0"
+      },
+      "gaps": [
+        {
+          "id": "gap-excluded-aux",
+          "kind": "excluded_aux_surface",
+          "detail": "Deferred 10127 test/eval/doc Python files outside runtime scan"
+        },
+        {
+          "id": "gap-gen-cli.py",
+          "kind": "unsupported_generator_surface",
+          "detail": "1 generator defs require iterator adapter"
+        },
+        {
+          "id": "gap-gen-hermes_constants.py",
+          "kind": "unsupported_generator_surface",
+          "detail": "1 generator defs require iterator adapter"
+        },
+        {
+          "id": "gap-gen-hermes_constants_scratch_stuck.py",
+          "kind": "unsupported_generator_surface",
+          "detail": "1 generator defs require iterator adapter"
+        },
+        {
+          "id": "gap-gen-hermes_dir_acl.py",
+          "kind": "unsupported_generator_surface",
+          "detail": "1 generator defs require iterator adapter"
+        },
+        {
+          "id": "gap-async-hermes_state.py",
+          "kind": "unsupported_async_surface",
+          "detail": "1 async defs require async adapter"
+        },
+        {
+          "id": "gap-gen-persistence_assembly.py",
+          "kind": "unsupported_generator_surface",
+          "detail": "3 generator defs require iterator adapter"
+        },
+        {
+          "id": "gap-gen-registration_lifecycle.py",
+          "kind": "unsupported_generator_surface",
+          "detail": "1 generator defs require iterator adapter"
+        }
+      ]
+    },
+    "discovery": {
+      "S": 4826,
+      "M": 4826,
+      "G": 974,
+      "plugin_conventions": [
+        "plugin_ctx_v1"
+      ],
+      "entrypoints": [
+        {
+          "name": "hermes",
+          "runtime": "python",
+          "source": "pyproject.scripts",
+          "surface_mode": "cli",
+          "target": "hermes_cli.main:main"
+        },
+        {
+          "name": "hermes-acp",
+          "runtime": "python",
+          "source": "pyproject.scripts",
+          "surface_mode": "cli",
+          "target": "acp_adapter.entry:main"
+        },
+        {
+          "name": "hermes-agent",
+          "runtime": "python",
+          "source": "pyproject.scripts",
+          "surface_mode": "cli",
+          "target": "agent.legacy_cli:main"
+        },
+        {
+          "name": "cli.py",
+          "runtime": "python",
+          "source": "root_script",
+          "surface_mode": "cli",
+          "target": "cli.py"
+        },
+        {
+          "name": "batch_runner.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "batch_runner.py"
+        },
+        {
+          "name": "run_agent.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "run_agent.py"
+        },
+        {
+          "name": "toolsets.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "toolsets.py"
+        },
+        {
+          "name": "trajectory_compressor.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "trajectory_compressor.py"
+        },
+        {
+          "name": "entry.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "acp_adapter/entry.py"
+        },
+        {
+          "name": "managed_worker.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "agent/managed_worker.py"
+        },
+        {
+          "name": "dm_delivery.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "bots/dm_delivery.py"
+        },
+        {
+          "name": "scheduler.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "cron/scheduler.py"
+        },
+        {
+          "name": "script_reader.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "cron/script_reader.py"
+        },
+        {
+          "name": "build_agent.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "docker/build_agent.py"
+        },
+        {
+          "name": "cgroup_cleanup.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "gateway/cgroup_cleanup.py"
+        },
+        {
+          "name": "run.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "gateway/run.py"
+        },
+        {
+          "name": "systemd_stop_mark.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "gateway/systemd_stop_mark.py"
+        },
+        {
+          "name": "_launchers.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/_launchers.py"
+        },
+        {
+          "name": "_scan_venv_blockers.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/_scan_venv_blockers.py"
+        },
+        {
+          "name": "_update_takeover.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/_update_takeover.py"
+        },
+        {
+          "name": "backup_sqlite.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/backup_sqlite.py"
+        },
+        {
+          "name": "container_boot.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/container_boot.py"
+        },
+        {
+          "name": "curator.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/curator.py"
+        },
+        {
+          "name": "default_plugins.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/default_plugins.py"
+        },
+        {
+          "name": "desktop_update_verify.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/desktop_update_verify.py"
+        },
+        {
+          "name": "journey.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/journey.py"
+        },
+        {
+          "name": "kanban_worker_client.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/kanban_worker_client.py"
+        },
+        {
+          "name": "main.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/main.py"
+        },
+        {
+          "name": "plugin_host_child.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/plugin_host_child.py"
+        },
+        {
+          "name": "post_update.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/post_update.py"
+        },
+        {
+          "name": "source_build.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/source_build.py"
+        },
+        {
+          "name": "source_check.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/source_check.py"
+        },
+        {
+          "name": "source_completion.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/source_completion.py"
+        },
+        {
+          "name": "stderr_timestamp.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/stderr_timestamp.py"
+        },
+        {
+          "name": "uninstall.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/uninstall.py"
+        },
+        {
+          "name": "update_completion.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/update_completion.py"
+        },
+        {
+          "name": "update_finish.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/update_finish.py"
+        },
+        {
+          "name": "update_restart_recovery.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/update_restart_recovery.py"
+        },
+        {
+          "name": "update_serve_resume.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/update_serve_resume.py"
+        },
+        {
+          "name": "venv_sync.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/venv_sync.py"
+        },
+        {
+          "name": "windows_appinstaller_update.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/windows_appinstaller_update.py"
+        },
+        {
+          "name": "windows_package_update_gateways.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/windows_package_update_gateways.py"
+        },
+        {
+          "name": "windows_ssh_runtime.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/windows_ssh_runtime.py"
+        },
+        {
+          "name": "windows_store_update.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/windows_store_update.py"
+        },
+        {
+          "name": "_marker_eval.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "pm/_marker_eval.py"
+        },
+        {
+          "name": "_venv_entry.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "pm/_venv_entry.py"
+        },
+        {
+          "name": "build_env.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "pm/build_env.py"
+        },
+        {
+          "name": "cli.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "pm/cli.py"
+        },
+        {
+          "name": "environments.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "pm/environments.py"
+        },
+        {
+          "name": "launch.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "pm/launch.py"
+        },
+        {
+          "name": "worker.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "pm/worker.py"
+        },
+        {
+          "name": "aa_quality_sync.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/aa_quality_sync.py"
+        },
+        {
+          "name": "add_contributor.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/add_contributor.py"
+        },
+        {
+          "name": "audit-old-updater-imports.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/audit-old-updater-imports.py"
+        },
+        {
+          "name": "audit_pr_attribution.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/audit_pr_attribution.py"
+        },
+        {
+          "name": "boundary_lint.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/boundary_lint.py"
+        },
+        {
+          "name": "build_model_catalog.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/build_model_catalog.py"
+        },
+        {
+          "name": "build_skills_index.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/build_skills_index.py"
+        },
+        {
+          "name": "check-case-collisions.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check-case-collisions.py"
+        },
+        {
+          "name": "check-windows-footguns.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check-windows-footguns.py"
+        },
+        {
+          "name": "check_bash_shebangs.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_bash_shebangs.py"
+        },
+        {
+          "name": "check_config_yaml_readers.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_config_yaml_readers.py"
+        },
+        {
+          "name": "check_config_yaml_writers.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_config_yaml_writers.py"
+        },
+        {
+          "name": "check_desktop_design_tokens.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_desktop_design_tokens.py"
+        },
+        {
+          "name": "check_detached_spawns.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_detached_spawns.py"
+        },
+        {
+          "name": "check_dotenv_readers.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_dotenv_readers.py"
+        },
+        {
+          "name": "check_no_tmp_literals.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_no_tmp_literals.py"
+        },
+        {
+          "name": "check_packaged_imports.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_packaged_imports.py"
+        },
+        {
+          "name": "check_profile_create_entry.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_profile_create_entry.py"
+        },
+        {
+          "name": "check_profile_scope_patterns.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_profile_scope_patterns.py"
+        },
+        {
+          "name": "check_subprocess_stdin.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_subprocess_stdin.py"
+        },
+        {
+          "name": "check_tool_discovery.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/check_tool_discovery.py"
+        },
+        {
+          "name": "contributor_audit.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/contributor_audit.py"
+        },
+        {
+          "name": "discord-voice-doctor.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/discord-voice-doctor.py"
+        },
+        {
+          "name": "docker_config_migrate.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/docker_config_migrate.py"
+        },
+        {
+          "name": "docker_rebootstrap_nous_session.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/docker_rebootstrap_nous_session.py"
+        },
+        {
+          "name": "dump_desktop_slash_registry.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/dump_desktop_slash_registry.py"
+        },
+        {
+          "name": "dump_slash_exec_verdicts.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/dump_slash_exec_verdicts.py"
+        },
+        {
+          "name": "e2e_shared_metrics_staging.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/e2e_shared_metrics_staging.py"
+        },
+        {
+          "name": "gen-bootstrap-pins.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/gen-bootstrap-pins.py"
+        },
+        {
+          "name": "gen_former_config_defaults.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/gen_former_config_defaults.py"
+        },
+        {
+          "name": "gen_gateway_command_parity.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/gen_gateway_command_parity.py"
+        },
+        {
+          "name": "gen_gateway_contracts.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/gen_gateway_contracts.py"
+        },
+        {
+          "name": "gen_plugin_api_docs.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/gen_plugin_api_docs.py"
+        },
+        {
+          "name": "gen_serve_handler_ledger.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/gen_serve_handler_ledger.py"
+        },
+        {
+          "name": "generate_conformance_vectors.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/generate_conformance_vectors.py"
+        },
+        {
+          "name": "generate_icons.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/generate_icons.py"
+        },
+        {
+          "name": "install_root_lint.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/install_root_lint.py"
+        },
+        {
+          "name": "iso-certify.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/iso-certify.py"
+        },
+        {
+          "name": "keystroke_diagnostic.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/keystroke_diagnostic.py"
+        },
+        {
+          "name": "lint_diff.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/lint_diff.py"
+        },
+        {
+          "name": "micro_compaction_report.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/micro_compaction_report.py"
+        },
+        {
+          "name": "pre_push.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/pre_push.py"
+        },
+        {
+          "name": "probe_active_session_exclusivity.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/probe_active_session_exclusivity.py"
+        },
+        {
+          "name": "profile-tui.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/profile-tui.py"
+        },
+        {
+          "name": "release.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/release.py"
+        },
+        {
+          "name": "render-builds-table.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/render-builds-table.py"
+        },
+        {
+          "name": "run_tests_parallel.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/run_tests_parallel.py"
+        },
+        {
+          "name": "scan_plugin_payloads.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/scan_plugin_payloads.py"
+        },
+        {
+          "name": "smoke_nemo_relay_shared_metrics.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/smoke_nemo_relay_shared_metrics.py"
+        },
+        {
+          "name": "tool_store_pins.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/tool_store_pins.py"
+        },
+        {
+          "name": "validate_plugin_catalog.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/validate_plugin_catalog.py"
+        },
+        {
+          "name": "verify-bootstrap-version-stamp.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/verify-bootstrap-version-stamp.py"
+        },
+        {
+          "name": "worker_slots.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/worker_slots.py"
+        },
+        {
+          "name": "write_install_stamp.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/write_install_stamp.py"
+        },
+        {
+          "name": "ansi_strip.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/ansi_strip.py"
+        },
+        {
+          "name": "approval.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/approval.py"
+        },
+        {
+          "name": "approval_context.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/approval_context.py"
+        },
+        {
+          "name": "approval_notify_lease.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/approval_notify_lease.py"
+        },
+        {
+          "name": "approval_wrappers.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/approval_wrappers.py"
+        },
+        {
+          "name": "approval_yolo.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/approval_yolo.py"
+        },
+        {
+          "name": "bot_delivery_status.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_delivery_status.py"
+        },
+        {
+          "name": "bot_failure_reasons.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_failure_reasons.py"
+        },
+        {
+          "name": "bot_live_delivery.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_live_delivery.py"
+        },
+        {
+          "name": "bot_mode_dm.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_mode_dm.py"
+        },
+        {
+          "name": "bot_mode_dm_chain.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_mode_dm_chain.py"
+        },
+        {
+          "name": "bot_mode_dm_coordination.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_mode_dm_coordination.py"
+        },
+        {
+          "name": "bot_mode_dm_outcome.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_mode_dm_outcome.py"
+        },
+        {
+          "name": "bot_mode_probe.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_mode_probe.py"
+        },
+        {
+          "name": "bot_relay.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_relay.py"
+        },
+        {
+          "name": "browser_session.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/browser_session.py"
+        },
+        {
+          "name": "browser_session_cloud.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/browser_session_cloud.py"
+        },
+        {
+          "name": "browser_supervisor.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/browser_supervisor.py"
+        },
+        {
+          "name": "browser_supervisor_capture.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/browser_supervisor_capture.py"
+        },
+        {
+          "name": "checkpoint_manager.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/checkpoint_manager.py"
+        },
+        {
+          "name": "clarify_gateway.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/clarify_gateway.py"
+        },
+        {
+          "name": "credential_files.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/credential_files.py"
+        },
+        {
+          "name": "daemon_pool.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/daemon_pool.py"
+        },
+        {
+          "name": "env_passthrough.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/env_passthrough.py"
+        },
+        {
+          "name": "file_tools_paths.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/file_tools_paths.py"
+        },
+        {
+          "name": "hosted_tool_policy.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/hosted_tool_policy.py"
+        },
+        {
+          "name": "human_input_hooks.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/human_input_hooks.py"
+        },
+        {
+          "name": "interpreter_shutdown.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/interpreter_shutdown.py"
+        },
+        {
+          "name": "mcp_elicitation_form.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/mcp_elicitation_form.py"
+        },
+        {
+          "name": "mcp_oauth.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/mcp_oauth.py"
+        },
+        {
+          "name": "mcp_tool_agent.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/mcp_tool_agent.py"
+        },
+        {
+          "name": "mcp_tool_discovery.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/mcp_tool_discovery.py"
+        },
+        {
+          "name": "path_security.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/path_security.py"
+        },
+        {
+          "name": "plugin_guard.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/plugin_guard.py"
+        },
+        {
+          "name": "process_registry.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/process_registry.py"
+        },
+        {
+          "name": "process_registry_awaiting.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/process_registry_awaiting.py"
+        },
+        {
+          "name": "pty_query_responder.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/pty_query_responder.py"
+        },
+        {
+          "name": "self_repo_guard.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/self_repo_guard.py"
+        },
+        {
+          "name": "skills_sync.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/skills_sync.py"
+        },
+        {
+          "name": "slash_confirm.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/slash_confirm.py"
+        },
+        {
+          "name": "terminal_scope.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/terminal_scope.py"
+        },
+        {
+          "name": "terminal_tool_backends.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/terminal_tool_backends.py"
+        },
+        {
+          "name": "terminal_tool_lifecycle.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/terminal_tool_lifecycle.py"
+        },
+        {
+          "name": "terminal_tool_macos_open.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/terminal_tool_macos_open.py"
+        },
+        {
+          "name": "terminal_tool_sudo.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/terminal_tool_sudo.py"
+        },
+        {
+          "name": "thread_context.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/thread_context.py"
+        },
+        {
+          "name": "tool_output_limits.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/tool_output_limits.py"
+        },
+        {
+          "name": "tool_result_storage.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/tool_result_storage.py"
+        },
+        {
+          "name": "tool_search.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/tool_search.py"
+        },
+        {
+          "name": "tool_search_validation.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/tool_search_validation.py"
+        },
+        {
+          "name": "tts_streaming.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/tts_streaming.py"
+        },
+        {
+          "name": "url_safety.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/url_safety.py"
+        },
+        {
+          "name": "write_approval.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/write_approval.py"
+        },
+        {
+          "name": "compute_host.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tui_gateway/compute_host.py"
+        },
+        {
+          "name": "entry.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tui_gateway/entry.py"
+        },
+        {
+          "name": "slash_worker.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tui_gateway/slash_worker.py"
+        },
+        {
+          "name": "hermes_tools_mcp_server.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "agent/transports/hermes_tools_mcp_server.py"
+        },
+        {
+          "name": "idle_watch.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "bots/desktop/idle_watch.py"
+        },
+        {
+          "name": "classify_items.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "cron/scripts/classify_items.py"
+        },
+        {
+          "name": "__main__.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/bundle_migration/__main__.py"
+        },
+        {
+          "name": "devices.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "hermes_cli/local_runtime/devices.py"
+        },
+        {
+          "name": "appimage_checks.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/appimage_checks.py"
+        },
+        {
+          "name": "desktop.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/desktop.py"
+        },
+        {
+          "name": "desktop_prepare.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/desktop_prepare.py"
+        },
+        {
+          "name": "desktop_toolchain.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/desktop_toolchain.py"
+        },
+        {
+          "name": "dmgbuild_diagnostics.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/dmgbuild_diagnostics.py"
+        },
+        {
+          "name": "glibc_floor.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/glibc_floor.py"
+        },
+        {
+          "name": "msix_autoupdate.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/msix_autoupdate.py"
+        },
+        {
+          "name": "native.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/native.py"
+        },
+        {
+          "name": "native_build.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/native_build.py"
+        },
+        {
+          "name": "payload.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/payload.py"
+        },
+        {
+          "name": "release_artifacts.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/release_artifacts.py"
+        },
+        {
+          "name": "stage.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/stage.py"
+        },
+        {
+          "name": "stage_x64_gpu.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/bundles/stage_x64_gpu.py"
+        },
+        {
+          "name": "archive_inputs.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/archive_inputs.py"
+        },
+        {
+          "name": "assemble_review_comment.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/assemble_review_comment.py"
+        },
+        {
+          "name": "catalog_changed_entries.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/catalog_changed_entries.py"
+        },
+        {
+          "name": "catalog_core_imports.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/catalog_core_imports.py"
+        },
+        {
+          "name": "catalog_dead_repos.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/catalog_dead_repos.py"
+        },
+        {
+          "name": "catalog_entry_fields.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/catalog_entry_fields.py"
+        },
+        {
+          "name": "catalog_test_files.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/catalog_test_files.py"
+        },
+        {
+          "name": "catalog_trusted_tier_approval.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/catalog_trusted_tier_approval.py"
+        },
+        {
+          "name": "catalog_validate_pinned_entries.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/catalog_validate_pinned_entries.py"
+        },
+        {
+          "name": "check_agents_md_size.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_agents_md_size.py"
+        },
+        {
+          "name": "check_backend_imports.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_backend_imports.py"
+        },
+        {
+          "name": "check_blob_size.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_blob_size.py"
+        },
+        {
+          "name": "check_catalog_cors.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_catalog_cors.py"
+        },
+        {
+          "name": "check_ci_budgets.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_ci_budgets.py"
+        },
+        {
+          "name": "check_codeql_canaries.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_codeql_canaries.py"
+        },
+        {
+          "name": "check_codeql_trusted_functions.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_codeql_trusted_functions.py"
+        },
+        {
+          "name": "check_common_ancestor.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_common_ancestor.py"
+        },
+        {
+          "name": "check_contributor_emails.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_contributor_emails.py"
+        },
+        {
+          "name": "check_dockerfile_downloads.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_dockerfile_downloads.py"
+        },
+        {
+          "name": "check_docs_drift.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_docs_drift.py"
+        },
+        {
+          "name": "check_infographic_images.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_infographic_images.py"
+        },
+        {
+          "name": "check_lazy_deps_imports.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_lazy_deps_imports.py"
+        },
+        {
+          "name": "check_line_endings.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_line_endings.py"
+        },
+        {
+          "name": "check_macos_notary_auth.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_macos_notary_auth.py"
+        },
+        {
+          "name": "check_os_marker_fakes.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_os_marker_fakes.py"
+        },
+        {
+          "name": "check_profile_archive_boundary.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_profile_archive_boundary.py"
+        },
+        {
+          "name": "check_public_surface.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_public_surface.py"
+        },
+        {
+          "name": "check_retired_shims_manifest.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/check_retired_shims_manifest.py"
+        },
+        {
+          "name": "classify_changes.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/classify_changes.py"
+        },
+        {
+          "name": "codeql_alert_drift.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/codeql_alert_drift.py"
+        },
+        {
+          "name": "codeql_maintenance_issue.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/codeql_maintenance_issue.py"
+        },
+        {
+          "name": "desktop_build_cache.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/desktop_build_cache.py"
+        },
+        {
+          "name": "desktop_commands.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/desktop_commands.py"
+        },
+        {
+          "name": "lint_baseline.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/lint_baseline.py"
+        },
+        {
+          "name": "list_os_marked_tests.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/list_os_marked_tests.py"
+        },
+        {
+          "name": "live_comment.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/live_comment.py"
+        },
+        {
+          "name": "lockfile_diff.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/lockfile_diff.py"
+        },
+        {
+          "name": "playwright_shards.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/playwright_shards.py"
+        },
+        {
+          "name": "pm_cache_log.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/pm_cache_log.py"
+        },
+        {
+          "name": "pr_diff_report.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/pr_diff_report.py"
+        },
+        {
+          "name": "prompt_surface.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/prompt_surface.py"
+        },
+        {
+          "name": "python_packages.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/python_packages.py"
+        },
+        {
+          "name": "refresh_slice_weights.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/refresh_slice_weights.py"
+        },
+        {
+          "name": "required_results.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/required_results.py"
+        },
+        {
+          "name": "review_status.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/review_status.py"
+        },
+        {
+          "name": "scan_supply_chain.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/scan_supply_chain.py"
+        },
+        {
+          "name": "setup_toolchain.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/setup_toolchain.py"
+        },
+        {
+          "name": "skills_index_probe.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/skills_index_probe.py"
+        },
+        {
+          "name": "skills_index_watchdog_issue.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/skills_index_watchdog_issue.py"
+        },
+        {
+          "name": "timings_report.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/timings_report.py"
+        },
+        {
+          "name": "verify_uv_lock.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/verify_uv_lock.py"
+        },
+        {
+          "name": "windows_journeys.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/windows_journeys.py"
+        },
+        {
+          "name": "guard_runner.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/code_health/guard_runner.py"
+        },
+        {
+          "name": "replay.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/code_health/replay.py"
+        },
+        {
+          "name": "ruff_runner.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/code_health/ruff_runner.py"
+        },
+        {
+          "name": "__main__.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/desktop_rig/__main__.py"
+        },
+        {
+          "name": "build_chunk.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/move/build_chunk.py"
+        },
+        {
+          "name": "generate_shims.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/move/generate_shims.py"
+        },
+        {
+          "name": "migrate_branch.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/move/migrate_branch.py"
+        },
+        {
+          "name": "rewrite_docs.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/move/rewrite_docs.py"
+        },
+        {
+          "name": "rewrite_imports.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/move/rewrite_imports.py"
+        },
+        {
+          "name": "gateway_health_export_probe.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/observability/gateway_health_export_probe.py"
+        },
+        {
+          "name": "otel_capture_collector.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/observability/otel_capture_collector.py"
+        },
+        {
+          "name": "cdn77.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/cdn77.py"
+        },
+        {
+          "name": "channel_disposable.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/channel_disposable.py"
+        },
+        {
+          "name": "channel_publish.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/channel_publish.py"
+        },
+        {
+          "name": "channel_releases.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/channel_releases.py"
+        },
+        {
+          "name": "commit_build.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/commit_build.py"
+        },
+        {
+          "name": "dispatch_log.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/dispatch_log.py"
+        },
+        {
+          "name": "distance.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/distance.py"
+        },
+        {
+          "name": "docker.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/docker.py"
+        },
+        {
+          "name": "handoff.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/handoff.py"
+        },
+        {
+          "name": "job_groups.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/job_groups.py"
+        },
+        {
+          "name": "linux.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/linux.py"
+        },
+        {
+          "name": "pick_tags.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/pick_tags.py"
+        },
+        {
+          "name": "r2.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/r2.py"
+        },
+        {
+          "name": "sequencer.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/sequencer.py"
+        },
+        {
+          "name": "signature_cache.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/signature_cache.py"
+        },
+        {
+          "name": "stable.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/stable.py"
+        },
+        {
+          "name": "stamping.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/stamping.py"
+        },
+        {
+          "name": "store.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/store.py"
+        },
+        {
+          "name": "upload_summary.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/releases/upload_summary.py"
+        },
+        {
+          "name": "precompile.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/run_tests/precompile.py"
+        },
+        {
+          "name": "build.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/build.py"
+        },
+        {
+          "name": "build_environment.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/build_environment.py"
+        },
+        {
+          "name": "build_wheels.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/build_wheels.py"
+        },
+        {
+          "name": "deb_version.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/deb_version.py"
+        },
+        {
+          "name": "launchers.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/launchers.py"
+        },
+        {
+          "name": "payload_facts.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/payload_facts.py"
+        },
+        {
+          "name": "retag_wheel.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/retag_wheel.py"
+        },
+        {
+          "name": "stage_apt_repo.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/stage_apt_repo.py"
+        },
+        {
+          "name": "stage_runtime_libs.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/stage_runtime_libs.py"
+        },
+        {
+          "name": "validate_installed.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/validate_installed.py"
+        },
+        {
+          "name": "wheelhouse_cache.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/termux/wheelhouse_cache.py"
+        },
+        {
+          "name": "neutts_synth.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "speech/synthesis/neutts_synth.py"
+        },
+        {
+          "name": "__init__.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/__init__.py"
+        },
+        {
+          "name": "browser.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/browser.py"
+        },
+        {
+          "name": "idle_watch.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/idle_watch.py"
+        },
+        {
+          "name": "install.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/install.py"
+        },
+        {
+          "name": "lease.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/lease.py"
+        },
+        {
+          "name": "placement.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/placement.py"
+        },
+        {
+          "name": "resources.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/resources.py"
+        },
+        {
+          "name": "rfb_filter.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/rfb_filter.py"
+        },
+        {
+          "name": "runtime.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/runtime.py"
+        },
+        {
+          "name": "sandbox_host.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/sandbox_host.py"
+        },
+        {
+          "name": "thumbnail.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/bot_desktop/thumbnail.py"
+        },
+        {
+          "name": "__init__.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/environments/__init__.py"
+        },
+        {
+          "name": "base.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/environments/base.py"
+        },
+        {
+          "name": "local.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/environments/local.py"
+        },
+        {
+          "name": "sudo_password_note.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "tools/environments/sudo_password_note.py"
+        },
+        {
+          "name": "clipboard_image.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "ui-tui/scripts/clipboard_image.py"
+        },
+        {
+          "name": "gateway_bootstrap.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "ui-tui/scripts/gateway_bootstrap.py"
+        },
+        {
+          "name": "native_canonical_probe.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "ui-tui/scripts/native_canonical_probe.py"
+        },
+        {
+          "name": "native_stop_probe.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "ui-tui/scripts/native_stop_probe.py"
+        },
+        {
+          "name": "prepare_dmgbuild.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/desktop/scripts/prepare_dmgbuild.py"
+        },
+        {
+          "name": "check_doc_links.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/docs/scripts/check_doc_links.py"
+        },
+        {
+          "name": "extract-automation-blueprints.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/docs/scripts/extract-automation-blueprints.py"
+        },
+        {
+          "name": "extract-plugins.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/docs/scripts/extract-plugins.py"
+        },
+        {
+          "name": "extract-skills.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/docs/scripts/extract-skills.py"
+        },
+        {
+          "name": "fetch-plugin-stars.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/docs/scripts/fetch-plugin-stars.py"
+        },
+        {
+          "name": "generate-skill-docs.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/docs/scripts/generate-skill-docs.py"
+        },
+        {
+          "name": "normalize_content_syntax.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/docs/scripts/normalize_content_syntax.py"
+        },
+        {
+          "name": "test_achievement_engine.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "plugins/hermes-achievements/tests/test_achievement_engine.py"
+        },
+        {
+          "name": "oauth.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "plugins/platforms/google_chat/oauth.py"
+        },
+        {
+          "name": "_search_worker.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "plugins/web/ddgs/_search_worker.py"
+        },
+        {
+          "name": "__main__.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "scripts/ci/docker_preview/__main__.py"
+        },
+        {
+          "name": "seed.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/desktop/e2e/update/seed.py"
+        },
+        {
+          "name": "source-backend.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/desktop/electron/fixtures/source-backend.py"
+        },
+        {
+          "name": "hud-modifier-x11.test.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/desktop/electron/native/hud-modifier-x11.test.py"
+        },
+        {
+          "name": "gateway_attach_bench.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "apps/desktop/scripts/perf/gateway_attach_bench.py"
+        },
+        {
+          "name": "evm_client.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/blockchain/evm/scripts/evm_client.py"
+        },
+        {
+          "name": "hyperliquid_client.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/blockchain/hyperliquid/scripts/hyperliquid_client.py"
+        },
+        {
+          "name": "solana_client.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/blockchain/solana/scripts/solana_client.py"
+        },
+        {
+          "name": "init_job.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/ai-presenter-video/scripts/init_job.py"
+        },
+        {
+          "name": "preflight.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/ai-presenter-video/scripts/preflight.py"
+        },
+        {
+          "name": "auto_fix_deps.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/comfyui/scripts/auto_fix_deps.py"
+        },
+        {
+          "name": "check_deps.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/comfyui/scripts/check_deps.py"
+        },
+        {
+          "name": "extract_schema.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/comfyui/scripts/extract_schema.py"
+        },
+        {
+          "name": "fetch_logs.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/comfyui/scripts/fetch_logs.py"
+        },
+        {
+          "name": "hardware_check.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/comfyui/scripts/hardware_check.py"
+        },
+        {
+          "name": "health_check.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/comfyui/scripts/health_check.py"
+        },
+        {
+          "name": "run_batch.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/comfyui/scripts/run_batch.py"
+        },
+        {
+          "name": "run_workflow.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/comfyui/scripts/run_workflow.py"
+        },
+        {
+          "name": "ws_monitor.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/comfyui/scripts/ws_monitor.py"
+        },
+        {
+          "name": "upload.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/excalidraw/scripts/upload.py"
+        },
+        {
+          "name": "bootstrap_pipeline.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/kanban-video-orchestrator/scripts/bootstrap_pipeline.py"
+        },
+        {
+          "name": "monitor.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/kanban-video-orchestrator/scripts/monitor.py"
+        },
+        {
+          "name": "generate_meme.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/meme-generation/scripts/generate_meme.py"
+        },
+        {
+          "name": "pixel_art.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/pixel-art/scripts/pixel_art.py"
+        },
+        {
+          "name": "pixel_art_video.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/creative/pixel-art/scripts/pixel_art_video.py"
+        },
+        {
+          "name": "watch_github.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/devops/watchers/scripts/watch_github.py"
+        },
+        {
+          "name": "watch_http_json.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/devops/watchers/scripts/watch_http_json.py"
+        },
+        {
+          "name": "watch_rss.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/devops/watchers/scripts/watch_rss.py"
+        },
+        {
+          "name": "validate_dcf.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/finance/dcf-model/scripts/validate_dcf.py"
+        },
+        {
+          "name": "recalc.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/finance/excel-author/scripts/recalc.py"
+        },
+        {
+          "name": "polymarket.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/finance/polymarket/scripts/polymarket.py"
+        },
+        {
+          "name": "stocks_client.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/finance/stocks/scripts/stocks_client.py"
+        },
+        {
+          "name": "body_calc.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/health/fitness-nutrition/scripts/body_calc.py"
+        },
+        {
+          "name": "nutrition_search.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/health/fitness-nutrition/scripts/nutrition_search.py"
+        },
+        {
+          "name": "scaffold_fastmcp.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/mcp/fastmcp/scripts/scaffold_fastmcp.py"
+        },
+        {
+          "name": "api_wrapper.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/mcp/fastmcp/templates/api_wrapper.py"
+        },
+        {
+          "name": "database_server.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/mcp/fastmcp/templates/database_server.py"
+        },
+        {
+          "name": "file_processor.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/mcp/fastmcp/templates/file_processor.py"
+        },
+        {
+          "name": "diagnose-oauth-mcp.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/mcp/mcp-oauth-remote-gateway/scripts/diagnose-oauth-mcp.py"
+        },
+        {
+          "name": "canvas_api.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/productivity/canvas/scripts/canvas_api.py"
+        },
+        {
+          "name": "google_api.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/productivity/google-workspace/scripts/google_api.py"
+        },
+        {
+          "name": "gws_bridge.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/productivity/google-workspace/scripts/gws_bridge.py"
+        },
+        {
+          "name": "setup.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/productivity/google-workspace/scripts/setup.py"
+        },
+        {
+          "name": "memento_cards.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/productivity/memento-flashcards/scripts/memento_cards.py"
+        },
+        {
+          "name": "youtube_quiz.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/productivity/memento-flashcards/scripts/youtube_quiz.py"
+        },
+        {
+          "name": "telephony.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/productivity/telephony/scripts/telephony.py"
+        },
+        {
+          "name": "parrot_openrouter.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/darwinian-evolver/scripts/parrot_openrouter.py"
+        },
+        {
+          "name": "show_snapshot.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/darwinian-evolver/scripts/show_snapshot.py"
+        },
+        {
+          "name": "custom_problem_template.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/darwinian-evolver/templates/custom_problem_template.py"
+        },
+        {
+          "name": "domain_intel.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/domain-intel/scripts/domain_intel.py"
+        },
+        {
+          "name": "chembl_target.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/drug-discovery/scripts/chembl_target.py"
+        },
+        {
+          "name": "ro5_screen.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/drug-discovery/scripts/ro5_screen.py"
+        },
+        {
+          "name": "build_findings.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/build_findings.py"
+        },
+        {
+          "name": "entity_resolution.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/entity_resolution.py"
+        },
+        {
+          "name": "fetch_courtlistener.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_courtlistener.py"
+        },
+        {
+          "name": "fetch_gdelt.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_gdelt.py"
+        },
+        {
+          "name": "fetch_icij_offshore.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_icij_offshore.py"
+        },
+        {
+          "name": "fetch_nyc_acris.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_nyc_acris.py"
+        },
+        {
+          "name": "fetch_ofac_sdn.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_ofac_sdn.py"
+        },
+        {
+          "name": "fetch_opencorporates.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_opencorporates.py"
+        },
+        {
+          "name": "fetch_sec_edgar.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_sec_edgar.py"
+        },
+        {
+          "name": "fetch_senate_ld.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_senate_ld.py"
+        },
+        {
+          "name": "fetch_usaspending.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_usaspending.py"
+        },
+        {
+          "name": "fetch_wayback.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_wayback.py"
+        },
+        {
+          "name": "fetch_wikipedia.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/fetch_wikipedia.py"
+        },
+        {
+          "name": "timing_analysis.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/osint-investigation/scripts/timing_analysis.py"
+        },
+        {
+          "name": "feed.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/research/rss-feeds/scripts/feed.py"
+        },
+        {
+          "name": "auto_jailbreak.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/security/godmode/scripts/auto_jailbreak.py"
+        },
+        {
+          "name": "godmode_race.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/security/godmode/scripts/godmode_race.py"
+        },
+        {
+          "name": "parseltongue.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/security/godmode/scripts/parseltongue.py"
+        },
+        {
+          "name": "evidence-store.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/security/oss-forensics/scripts/evidence-store.py"
+        },
+        {
+          "name": "pdd.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/security/unbroker/scripts/pdd.py"
+        },
+        {
+          "name": "reddit.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/social-media/reddit-reading/scripts/reddit.py"
+        },
+        {
+          "name": "ast_grep_helper.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/software-development/ast-grep/scripts/ast_grep_helper.py"
+        },
+        {
+          "name": "parse_deploy_output.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/web-development/cloudflare-temporary-deploy/scripts/parse_deploy_output.py"
+        },
+        {
+          "name": "har_capture.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/web-development/har-derived-api-client/scripts/har_capture.py"
+        },
+        {
+          "name": "har_capture_cdp.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/web-development/har-derived-api-client/scripts/har_capture_cdp.py"
+        },
+        {
+          "name": "har_to_client.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "optional-skills/web-development/har-derived-api-client/scripts/har_to_client.py"
+        },
+        {
+          "name": "fetch_transcript.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/media/youtube-content/scripts/fetch_transcript.py"
+        },
+        {
+          "name": "maps_client.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/maps/scripts/maps_client.py"
+        },
+        {
+          "name": "csv_to_xlsx.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/csv_to_xlsx.py"
+        },
+        {
+          "name": "docx_comments.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/docx_comments.py"
+        },
+        {
+          "name": "docx_create.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/docx_create.py"
+        },
+        {
+          "name": "docx_edit.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/docx_edit.py"
+        },
+        {
+          "name": "docx_read.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/docx_read.py"
+        },
+        {
+          "name": "docx_revisions.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/docx_revisions.py"
+        },
+        {
+          "name": "docx_template.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/docx_template.py"
+        },
+        {
+          "name": "docx_validate.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/docx_validate.py"
+        },
+        {
+          "name": "pptx_create.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/pptx_create.py"
+        },
+        {
+          "name": "pptx_edit.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/pptx_edit.py"
+        },
+        {
+          "name": "pptx_from_template.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/pptx_from_template.py"
+        },
+        {
+          "name": "pptx_read.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/pptx_read.py"
+        },
+        {
+          "name": "pptx_render.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/pptx_render.py"
+        },
+        {
+          "name": "xlsx_create.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/xlsx_create.py"
+        },
+        {
+          "name": "xlsx_edit.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/xlsx_edit.py"
+        },
+        {
+          "name": "xlsx_read.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/xlsx_read.py"
+        },
+        {
+          "name": "xlsx_recalc.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/xlsx_recalc.py"
+        },
+        {
+          "name": "xlsx_restructure.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/xlsx_restructure.py"
+        },
+        {
+          "name": "xlsx_to_csv.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/microsoft-office/scripts/xlsx_to_csv.py"
+        },
+        {
+          "name": "extract_marker.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/extract_marker.py"
+        },
+        {
+          "name": "extract_pymupdf.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/extract_pymupdf.py"
+        },
+        {
+          "name": "pdf_create.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_create.py"
+        },
+        {
+          "name": "pdf_fill_form.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_fill_form.py"
+        },
+        {
+          "name": "pdf_form_layout.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_form_layout.py"
+        },
+        {
+          "name": "pdf_make_form.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_make_form.py"
+        },
+        {
+          "name": "pdf_merge.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_merge.py"
+        },
+        {
+          "name": "pdf_meta.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_meta.py"
+        },
+        {
+          "name": "pdf_page_image.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_page_image.py"
+        },
+        {
+          "name": "pdf_read.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_read.py"
+        },
+        {
+          "name": "pdf_secure.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_secure.py"
+        },
+        {
+          "name": "pdf_split.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_split.py"
+        },
+        {
+          "name": "pdf_stamp.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_stamp.py"
+        },
+        {
+          "name": "pdf_watermark.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/productivity/pdf/scripts/pdf_watermark.py"
+        },
+        {
+          "name": "search_arxiv.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/research/arxiv/scripts/search_arxiv.py"
+        },
+        {
+          "name": "sources.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/research/grounded-citations/scripts/sources.py"
+        },
+        {
+          "name": "git-credential-token.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/software-development/github/scripts/git-credential-token.py"
+        },
+        {
+          "name": "recover_page.py",
+          "runtime": "python",
+          "source": "ast_main_guard",
+          "surface_mode": "cli",
+          "target": "skills/web/blocked-page-recovery/scripts/recover_page.py"
+        }
+      ]
+    },
+    "root_probe": {
+      "returncode": 0,
+      "elapsed_ms": 1208.33,
+      "cli_commands": [
+        "chat",
+        "model",
+        "moa",
+        "fallback",
+        "worktree",
+        "browser",
+        "secrets",
+        "egress",
+        "migrate",
+        "codex-runtime",
+        "gateway",
+        "proxy",
+        "lsp",
+        "setup",
+        "whatsapp",
+        "whatsapp-cloud",
+        "slack",
+        "send",
+        "logout",
+        "auth",
+        "status",
+        "pause",
+        "resume",
+        "cron",
+        "webhook",
+        "peer",
+        "portal",
+        "kanban",
+        "project",
+        "hooks",
+        "doctor",
+        "verify",
+        "security",
+        "approvals",
+        "dump",
+        "debug",
+        "backup",
+        "checkpoints",
+        "import",
+        "cloud",
+        "config",
+        "skin",
+        "console",
+        "pairing",
+        "skills",
+        "bundles",
+        "plugins",
+        "curator",
+        "pets",
+        "clipboard",
+        "memory",
+        "tools",
+        "computer-use",
+        "mcp",
+        "connectors",
+        "connector-transfer",
+        "sessions",
+        "insights",
+        "usage",
+        "monitoring",
+        "vault",
+        "update",
+        "uninstall",
+        "acp",
+        "profile",
+        "completion",
+        "dashboard",
+        "serve",
+        "webapp",
+        "logs",
+        "prompt-size",
+        "hermes"
+      ]
+    },
+    "tiers": {
+      "BODY": {
+        "cli_surface": {
+          "provider": "host_cli_surface"
+        },
+        "cognition_transport": {
+          "provider": "openai"
+        },
+        "command_dispatch": {
+          "provider": "host_cli_surface"
+        },
+        "document_io": {
+          "provider": "host_functions"
+        },
+        "extension_hook": {
+          "provider": "register_hook"
+        },
+        "plugin_host": {
+          "provider": "plugin_ctx_v1"
+        },
+        "state_store": {
+          "provider": "_SessionDB"
+        },
+        "tool_registry": {
+          "provider": "get_tool_definitions"
+        }
+      },
+      "ECOSYSTEM": {
+        "git_repo": {
+          "provider": "/usr/local/bin/git"
+        },
+        "node_runtime": {
+          "provider": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node"
+        },
+        "os_clock": {
+          "provider": "time.monotonic/time"
+        },
+        "os_filesystem": {
+          "provider": "posix"
+        },
+        "pkg_uv": {
+          "provider": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv"
+        },
+        "search_rg": {
+          "provider": "/usr/local/bin/rg"
+        },
+        "shell_sh": {
+          "provider": "/usr/bin/sh"
+        },
+        "sqlite_storage": {
+          "provider": "sqlite3:3.53.1"
+        },
+        "vcs_git": {
+          "provider": "/usr/local/bin/git"
+        }
+      },
+      "NEST": {
+        "dependency_manifest": {
+          "provider": "pyproject_or_requirements"
+        },
+        "entrypoint_dispatch": {
+          "provider": "hermes"
+        },
+        "python_runtime": {
+          "provider": "$HERMES_REPO/.venv/bin/python"
+        }
+      }
+    },
+    "substrate_economy": {
+      "agentic_slots_covered": [
+        "cli_surface",
+        "extension_hook",
+        "tool_registry",
+        "cognition_transport"
+      ],
+      "agentic_substrate_ratio": 1.0,
+      "body_capabilities_count": 8,
+      "ecosystem_capabilities_count": 9,
+      "governance_boundary": "FUNCTION_REUSED_AUTHORITY_RETAINED_BY_HEART",
+      "nest_capabilities_count": 3
+    },
+    "capability_resolution": [
+      {
+        "capability": "cli_surface",
+        "finding": "verified",
+        "needed": true,
+        "decision": "reuse",
+        "tier": "BODY",
+        "provider": "host_cli_surface",
+        "organ_built": false
+      },
+      {
+        "capability": "extension_hook",
+        "finding": "verified",
+        "needed": true,
+        "decision": "reuse",
+        "tier": "BODY",
+        "provider": "register_hook",
+        "organ_built": false
+      },
+      {
+        "capability": "tool_registry",
+        "finding": "verified",
+        "needed": true,
+        "decision": "reuse",
+        "tier": "BODY",
+        "provider": "get_tool_definitions",
+        "organ_built": false
+      },
+      {
+        "capability": "cognition_transport",
+        "finding": "verified",
+        "needed": true,
+        "decision": "reuse",
+        "tier": "BODY",
+        "provider": "openai",
+        "organ_built": false
+      },
+      {
+        "capability": "python_runtime",
+        "finding": "verified",
+        "needed": true,
+        "decision": "reuse",
+        "tier": "NEST",
+        "provider": "$HERMES_REPO/.venv/bin/python",
+        "organ_built": false
+      },
+      {
+        "capability": "sqlite_storage",
+        "finding": "verified",
+        "needed": true,
+        "decision": "reuse",
+        "tier": "ECOSYSTEM",
+        "provider": "sqlite3:3.53.1",
+        "organ_built": false
+      },
+      {
+        "capability": "freshness_reconciler",
+        "finding": "absent",
+        "needed": true,
+        "decision": "propose",
+        "tier": "GROWN_ORGAN",
+        "organ_id": "organ-freshness_reconciler-ed714823",
+        "organ_built": true,
+        "organ_path": "$HERMES_REPO/.mantle/organs/freshness_reconciler.py",
+        "biosoftware_verified": true
+      },
+      {
+        "capability": "startle_reflex_gate",
+        "finding": "absent",
+        "needed": true,
+        "decision": "propose",
+        "tier": "GROWN_ORGAN",
+        "organ_id": "organ-startle_reflex_gate-6ccd0b31",
+        "organ_built": true,
+        "organ_path": "$HERMES_REPO/.mantle/organs/startle_reflex_gate.py",
+        "biosoftware_verified": true
+      },
+      {
+        "capability": "vcs_git",
+        "finding": "verified",
+        "needed": true,
+        "decision": "reuse",
+        "tier": "ECOSYSTEM",
+        "provider": "/usr/local/bin/git",
+        "organ_built": false
+      }
+    ],
+    "nest_binding": {
+      "bound": true,
+      "status": "BOUND_OK",
+      "bound_path": "$HERMES_REPO",
+      "current_path": "$HERMES_REPO",
+      "path_match": true,
+      "deps_match": true,
+      "dependency_fingerprint": "73670edbfd9588a0"
+    },
+    "mind_status": {
+      "mind_online": true,
+      "body_independent": true
+    },
+    "nerves": {
+      "attached": [
+        {
+          "id": "nerve:plugin_ctx_v1:mantle-nerve",
+          "kind": "plugin_ctx_v1",
+          "plugin_dir": "$TEMP/tmpgoialdo0/hermes_home/plugins/mantle-nerve",
+          "target_home": "$TEMP/tmpgoialdo0/hermes_home",
+          "had_config_before": true,
+          "config_backup": "$HERMES_REPO/.mantle/config_yaml.backup",
+          "revision": "rev-ee3b685087678994"
+        },
+        {
+          "id": "nerve:cli_console:primary",
+          "kind": "cli_console",
+          "cmd": [
+            "$HERMES_REPO/.venv/bin/python",
+            "-s",
+            "-c",
+            "import sys, hermes_cli.main; sys.argv[0]='hermes'; raise SystemExit(hermes_cli.main.main())"
+          ],
+          "revision": "rev-ee3b685087678994"
+        }
+      ],
+      "total_attached": 2
+    },
+    "developmental_proposal": {
+      "event_seq": 6,
+      "reply": {
+        "id": "q-a7bdfe9898",
+        "proposal": "[develop",
+        "falsifier": "Falsifie",
+        "input": 1023,
+        "output": 1
+      },
+      "settlement": {
+        "key": "cog-q-a7bdfe9898",
+        "settled": 1024,
+        "released": 0,
+        "dedup": false
+      },
+      "authority": "NONE"
+    },
+    "challenge": {
+      "passed": true,
+      "challenge_mode": "live_cli_4way",
+      "host_cli_verified": true,
+      "baseline_exit": 0,
+      "attached_exit": 0,
+      "invalid_flag_baseline_exit": 2,
+      "invalid_flag_attached_exit": 2,
+      "faulted_observer_exit": 0,
+      "detached_parity": true,
+      "attached_count": 2
+    },
+    "face_demonstration": {
+      "mode": "demonstrate",
+      "task": "help_surface",
+      "visible_steps": [
+        "Run --help",
+        "Observe exit=0"
+      ],
+      "human_control_preserved": true,
+      "stdout_excerpt": "usage: hermes [-h] [--version] [-z PROMPT] [--usage-file PATH]\n              [--cpu-profile PATH] [-m MODEL] [--provider PROVIDER]\n              [--reasoning LEVEL] [-t TOOLSETS] [--resume SESSION]\n              [--no-restore-cwd] [--in DIR] [--continue [SESSION_NAME]]\n              [--worktree] [--accept-hooks] [--skills SKILLS] [--yolo]\n              [--pass-session-id] [--checkpoints] [--ignore-user-config]\n              [--ignore-rules] [--safe-mode] [--tui] [--native] [--cli]\n              [--dev]\n              <command> ...\n\nHermes Agent - AI assistant with tool-calling capabilities\n\npos",
+      "returncode": 0
+    },
+    "qualification": {
+      "qualified": true,
+      "brain_verified": true,
+      "sites_mapped": 4826,
+      "open_effects": 0,
+      "challenge_passed": true
+    },
+    "birth": {
+      "activated": true,
+      "birth_id": "birth-a47fd48ed30f",
+      "owner": "hermes-steward",
+      "handle_id": "bodykey://birth-a47fd48ed30f/8ebaedf62176",
+      "reconciled_key": false
+    },
+    "first_personal_beat": {
+      "beat_seq": 15,
+      "cause": "natural",
+      "phase": "PERSONAL",
+      "ingested_sensory": 0,
+      "missed_intervals": 0,
+      "due_predictions": 0,
+      "open_pressures": 0,
+      "next_natural_target": 1797552156.0,
+      "projection_status": "ready"
+    },
+    "first_personal_call": {
+      "event_seq": 16,
+      "reply": {
+        "id": "q-dc65033c5c",
+        "proposal": "[personal/BODY @cut=15] Classify task 'Confirm post-birth readiness for hermes-agent' under purpose 'First personal BODY judgment'. Inspect evidence keys (birth_id, revision), verify site/receiver parity before advancing, and hold any unverified external mutation.",
+        "falsifier": "Falsified if independent receiver observation disagrees with internal return, if cut=15 changed during evaluation, or if an ungranted effect occurs.",
+        "input": 127,
+        "output": 104
+      },
+      "settlement": {
+        "key": "cog-q-dc65033c5c",
+        "settled": 231,
+        "released": 793,
+        "dedup": false
+      },
+      "authority": "NONE"
+    },
+    "initial_prediction": {
+      "id": "pred-initial-help",
+      "signal": "cli_help_exit",
+      "due_at": 1797552198.9477866,
+      "status": "pending"
+    },
+    "immunity": {
+      "certificate_path": "$HERMES_REPO/.mantle/immunity_certificate.json",
+      "profile": "mantle-organ-immunity-v1",
+      "allocation": {
+        "budget": 24,
+        "used": 23,
+        "deadline": 16,
+        "score": 1791012,
+        "maximum": 2097152,
+        "selection": [
+          "repair3",
+          "observe",
+          "repair3",
+          "repair2",
+          "observe",
+          "observe",
+          "observe",
+          "observe"
+        ]
+      },
+      "items": [
+        {
+          "source": "parity",
+          "anchor": "Parity",
+          "states": 2,
+          "shield": "repair3"
+        },
+        {
+          "source": "remember",
+          "anchor": "Remember",
+          "states": 2,
+          "shield": "observe"
+        },
+        {
+          "source": "rhythm",
+          "anchor": "Rhythm",
+          "states": 2,
+          "shield": "repair3"
+        },
+        {
+          "source": "count-four",
+          "anchor": "CountFour",
+          "states": 4,
+          "shield": "repair2"
+        },
+        {
+          "source": "fourth",
+          "anchor": "Fourth",
+          "states": 4,
+          "shield": "observe"
+        },
+        {
+          "source": "inbox",
+          "anchor": "Inbox",
+          "states": 3,
+          "shield": "observe"
+        },
+        {
+          "source": "echo",
+          "anchor": "Echo",
+          "states": 2,
+          "shield": "observe"
+        },
+        {
+          "source": "long-reset",
+          "anchor": "LongReset",
+          "states": 4,
+          "shield": "observe"
+        }
+      ],
+      "synced_organs": {
+        "freshness_reconciler": "observe",
+        "startle_reflex_gate": "observe"
+      },
+      "fragility_sunflowers": [
+        {
+          "core": [
+            "scope:host_tier"
+          ],
+          "petals": 3,
+          "example_petals": [
+            "BODY:cli_surface",
+            "ECOSYSTEM:git_repo",
+            "NEST:dependency_manifest"
+          ],
+          "residuals": {
+            "BODY:cli_surface": [
+              "provider:host_cli_surface",
+              "tier:BODY"
+            ],
+            "ECOSYSTEM:git_repo": [
+              "provider:/usr/local/bin/git",
+              "tier:ECOSYSTEM"
+            ],
+            "NEST:dependency_manifest": [
+              "provider:pyproject_or_requirements",
+              "tier:NEST"
+            ]
+          },
+          "distinct_sets": 3,
+          "verified_pairs": 3,
+          "triples": 216
+        },
+        {
+          "core": [
+            "scope:host_tier",
+            "tier:BODY"
+          ],
+          "petals": 3,
+          "example_petals": [
+            "BODY:cli_surface",
+            "BODY:cognition_transport",
+            "BODY:document_io"
+          ],
+          "residuals": {
+            "BODY:cli_surface": [
+              "provider:host_cli_surface"
+            ],
+            "BODY:cognition_transport": [
+              "provider:openai"
+            ],
+            "BODY:document_io": [
+              "provider:host_functions"
+            ]
+          },
+          "distinct_sets": 3,
+          "verified_pairs": 3,
+          "triples": 50
+        },
+        {
+          "core": [
+            "scope:host_tier",
+            "tier:ECOSYSTEM"
+          ],
+          "petals": 3,
+          "example_petals": [
+            "ECOSYSTEM:git_repo",
+            "ECOSYSTEM:node_runtime",
+            "ECOSYSTEM:os_clock"
+          ],
+          "residuals": {
+            "ECOSYSTEM:git_repo": [
+              "provider:/usr/local/bin/git"
+            ],
+            "ECOSYSTEM:node_runtime": [
+              "provider:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node"
+            ],
+            "ECOSYSTEM:os_clock": [
+              "provider:time.monotonic/time"
+            ]
+          },
+          "distinct_sets": 3,
+          "verified_pairs": 3,
+          "triples": 77
+        },
+        {
+          "core": [
+            "scope:host_tier",
+            "tier:NEST"
+          ],
+          "petals": 3,
+          "example_petals": [
+            "NEST:dependency_manifest",
+            "NEST:entrypoint_dispatch",
+            "NEST:python_runtime"
+          ],
+          "residuals": {
+            "NEST:dependency_manifest": [
+              "provider:pyproject_or_requirements"
+            ],
+            "NEST:entrypoint_dispatch": [
+              "provider:hermes"
+            ],
+            "NEST:python_runtime": [
+              "provider:$HERMES_REPO/.venv/bin/python"
+            ]
+          },
+          "distinct_sets": 3,
+          "verified_pairs": 3,
+          "triples": 1
+        }
+      ],
+      "sunflower_saturation": {
+        "named_members": 22,
+        "distinct_sets": 19,
+        "max_set_size": 3,
+        "petals": 3,
+        "classical_bound_allows_empty_core": true,
+        "scale_is_certified_bound": false,
+        "exponential_regime_scale": 27,
+        "unconditional_erdos_rado_bound": 48,
+        "exponential_saturation_ratio": 0.7037,
+        "sunflower_unconditionally_forced": false
+      },
+      "audit": {
+        "verdict": "verified",
+        "profile": "mantle-organ-immunity-v1",
+        "anchor_pairs": 23,
+        "code_trials": 4102,
+        "allocations": 390625,
+        "scope": "binary G+H, 0..3 flips, fair independent inputs",
+        "authority": "NONE"
+      }
+    },
+    "energy": {
+      "grant_total": 10000,
+      "recovery_floor": 500,
+      "settled": 1255,
+      "reserved_or_uncertain": 0,
+      "uncommitted": 8745,
+      "ordinary_available": 8245,
+      "conserved": true
+    }
+  },
+  "phase_c_verification": {
+    "plugins_list_shows_mantle_nerve": true,
+    "hermes_mantle_status": {
+      "nerve": "mantle-nerve",
+      "action": "status",
+      "mantle_dir": "$HERMES_REPO/.mantle",
+      "has_context": true,
+      "phase": "PERSONAL",
+      "revision": "rev-ee3b685087678994",
+      "owner": "hermes-steward"
+    },
+    "beat_ingested_sensory": 4,
+    "held_out_config_set_verified_on_disk": true,
+    "held_out_skills_list_exit": 0,
+    "observer_fault_isolated_exit": 0,
+    "tools_json_all_8_ops_ok": true,
+    "selective_invalidation": {
+      "reused_files": 3753,
+      "reinspected_files": 1,
+      "invalidated_files": []
+    },
+    "mind_offline_body_independent": true,
+    "mind_offline_pulse_immunity_ok": true,
+    "nest_note_startle_answered_and_key_sealed": true,
+    "detach_parity_exact": true,
+    "nest_relocation_held": true,
+    "diplomat_thecompiler_roundtrip": {
+      "diplomat_id": "dip-39f4abc265",
+      "aligned_with_parent_primer": true,
+      "circuit_signature": "0001.0201.1001",
+      "organ_admitted": "organ-hermes_rate_guard-c03b2f2c",
+      "reconciled": true
+    },
+    "genesis_immunity": {
+      "genesis_core_sha256": "ca9ac481c9c67b47a07b7a2faaf967e3a9a3267dbc22be5d090719be4796d0f6",
+      "initial_audit_verdict": "verified",
+      "portfolio_allocation": {
+        "budget": 24,
+        "used": 23,
+        "deadline": 16,
+        "score": 1791012,
+        "maximum": 2097152,
+        "selection": [
+          "repair3",
+          "observe",
+          "repair3",
+          "repair2",
+          "observe",
+          "observe",
+          "observe",
+          "observe"
+        ]
+      },
+      "hermes_parity_circuit_sig": "0011.1100",
+      "triple_flip_recover_incorrect": [],
+      "triple_flip_recover_final": "verified"
+    },
+    "unified_stack": {
+      "authored_organ_id": "organ-hermes_plugin_guard-d371c0fb",
+      "axiom_hygiene_verified": true,
+      "falsifier_verified": true,
+      "crystallized_reflex_winner": "add",
+      "crystallized_reflex_organ_id": "organ-hermes_batch_add-29b610fb",
+      "provider_continuity_verified": true,
+      "kernels_verified": [
+        "python:genesis.audit",
+        "node:lab/verify_immunity.mjs"
+      ],
+      "triangle_sharing_cost": "18",
+      "triangle_measurement": {
+        "sharing_cost_per_sync": "18",
+        "irreducible_overhead": "8",
+        "method": "half-perimeter of measured binary edges",
+        "edges": [
+          {
+            "geometry": {
+              "profile": "mantle-sharing-v1",
+              "units": "bit_distance",
+              "uses": 2,
+              "matching_mode": "quotient",
+              "assumption": "same stream means identical reset, inputs and tick",
+              "separate": {
+                "geometric_price": 20.0,
+                "direct_wire_cost": 20.0
+              },
+              "grouped": {
+                "geometric_price": 20.0,
+                "direct_wire_cost": 20.0
+              },
+              "groups": [
+                {
+                  "source": "host",
+                  "targets": [
+                    "copy"
+                  ],
+                  "stream": "reset-1",
+                  "capabilities": [
+                    "hermes_parity"
+                  ],
+                  "transition_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0",
+                  "field": "state",
+                  "hull": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      10,
+                      0
+                    ]
+                  ],
+                  "half_perimeter": 10.0,
+                  "cardinality": 2,
+                  "log2_cardinality": 1.0,
+                  "fixed_width_bits": 1,
+                  "geometric_price": 10.0,
+                  "direct_wire_cost": 10.0
+                }
+              ],
+              "representation": "grouped",
+              "planned_wire_cost": 20.0,
+              "planned_geometric_price": 20.0,
+              "input_sha256": "4904c64ea9a75716e8dadb437fb077b87c3b49298003d60f752e23b8dc429736",
+              "authority": "NONE"
+            },
+            "purpose": "snapshot",
+            "candidates": [
+              {
+                "form": "LOCAL_REFLEX",
+                "estimated_tokens": 30,
+                "geometric_price": 0,
+                "direct_wire_cost": 0,
+                "excluded": []
+              }
+            ],
+            "token_ceiling": 7375,
+            "recommended_form": "LOCAL_REFLEX",
+            "refutation": {
+              "profile": "mantle-dual-bound-v1",
+              "scope": "all integer uses U >= 1 (unbounded)",
+              "requested_uses": 2,
+              "token_ceiling": 7375,
+              "all_routes_refuted": false,
+              "routes": {
+                "LOCAL_REFLEX": {
+                  "purpose_eligible": true,
+                  "refuted_at_uses": false,
+                  "max_feasible_uses": 491,
+                  "min_infeasible_uses": 492,
+                  "limiting_bound": "token_budget",
+                  "lower_bound_at_uses": 30,
+                  "upper_bound": 7375
+                }
+              },
+              "authority": "NONE"
+            },
+            "authority": "NONE",
+            "effects": [],
+            "basis": "separate geometric, direct fan-out and caller token budgets",
+            "sources": {
+              "hermes_parity": "admitted"
+            },
+            "profiles": {
+              "hermes_parity": {
+                "cardinalities": {
+                  "joint": 2,
+                  "output": 2,
+                  "state": 2
+                },
+                "nonzero_entries": 4,
+                "profile": "mantle-transition-v1",
+                "quotient_cardinalities": {
+                  "joint": 2,
+                  "output": 2,
+                  "state": 2
+                },
+                "quotient_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0",
+                "quotient_states": 2,
+                "shape": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "transition_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0"
+              }
+            },
+            "role": "BODY",
+            "spec_sha256": "b95deb410214100f94a1c819d3b51c047f930523a25a6429aec2490eba44ecbd",
+            "planning_only": true
+          },
+          {
+            "geometry": {
+              "profile": "mantle-sharing-v1",
+              "units": "bit_distance",
+              "uses": 2,
+              "matching_mode": "quotient",
+              "assumption": "same stream means identical reset, inputs and tick",
+              "separate": {
+                "geometric_price": 24.0,
+                "direct_wire_cost": 24.0
+              },
+              "grouped": {
+                "geometric_price": 24.0,
+                "direct_wire_cost": 24.0
+              },
+              "groups": [
+                {
+                  "source": "host",
+                  "targets": [
+                    "copy"
+                  ],
+                  "stream": "reset-1",
+                  "capabilities": [
+                    "hermes_parity"
+                  ],
+                  "transition_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0",
+                  "field": "state",
+                  "hull": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      12,
+                      0
+                    ]
+                  ],
+                  "half_perimeter": 12.0,
+                  "cardinality": 2,
+                  "log2_cardinality": 1.0,
+                  "fixed_width_bits": 1,
+                  "geometric_price": 12.0,
+                  "direct_wire_cost": 12.0
+                }
+              ],
+              "representation": "grouped",
+              "planned_wire_cost": 24.0,
+              "planned_geometric_price": 24.0,
+              "input_sha256": "90eeb34bc5709560331a3f0c68b8a35c31a8de31e32d168ae63e7721f38db4bb",
+              "authority": "NONE"
+            },
+            "purpose": "snapshot",
+            "candidates": [
+              {
+                "form": "LOCAL_REFLEX",
+                "estimated_tokens": 30,
+                "geometric_price": 0,
+                "direct_wire_cost": 0,
+                "excluded": []
+              }
+            ],
+            "token_ceiling": 7375,
+            "recommended_form": "LOCAL_REFLEX",
+            "refutation": {
+              "profile": "mantle-dual-bound-v1",
+              "scope": "all integer uses U >= 1 (unbounded)",
+              "requested_uses": 2,
+              "token_ceiling": 7375,
+              "all_routes_refuted": false,
+              "routes": {
+                "LOCAL_REFLEX": {
+                  "purpose_eligible": true,
+                  "refuted_at_uses": false,
+                  "max_feasible_uses": 491,
+                  "min_infeasible_uses": 492,
+                  "limiting_bound": "token_budget",
+                  "lower_bound_at_uses": 30,
+                  "upper_bound": 7375
+                }
+              },
+              "authority": "NONE"
+            },
+            "authority": "NONE",
+            "effects": [],
+            "basis": "separate geometric, direct fan-out and caller token budgets",
+            "sources": {
+              "hermes_parity": "admitted"
+            },
+            "profiles": {
+              "hermes_parity": {
+                "cardinalities": {
+                  "joint": 2,
+                  "output": 2,
+                  "state": 2
+                },
+                "nonzero_entries": 4,
+                "profile": "mantle-transition-v1",
+                "quotient_cardinalities": {
+                  "joint": 2,
+                  "output": 2,
+                  "state": 2
+                },
+                "quotient_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0",
+                "quotient_states": 2,
+                "shape": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "transition_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0"
+              }
+            },
+            "role": "BODY",
+            "spec_sha256": "cbeb1085b491f77d6260e5d00b820bc25c7d50c85c85c1c396adb72c50d56946",
+            "planning_only": true
+          },
+          {
+            "geometry": {
+              "profile": "mantle-sharing-v1",
+              "units": "bit_distance",
+              "uses": 2,
+              "matching_mode": "quotient",
+              "assumption": "same stream means identical reset, inputs and tick",
+              "separate": {
+                "geometric_price": 28.0,
+                "direct_wire_cost": 28.0
+              },
+              "grouped": {
+                "geometric_price": 28.0,
+                "direct_wire_cost": 28.0
+              },
+              "groups": [
+                {
+                  "source": "host",
+                  "targets": [
+                    "copy"
+                  ],
+                  "stream": "reset-1",
+                  "capabilities": [
+                    "hermes_parity"
+                  ],
+                  "transition_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0",
+                  "field": "state",
+                  "hull": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      14,
+                      0
+                    ]
+                  ],
+                  "half_perimeter": 14.0,
+                  "cardinality": 2,
+                  "log2_cardinality": 1.0,
+                  "fixed_width_bits": 1,
+                  "geometric_price": 14.0,
+                  "direct_wire_cost": 14.0
+                }
+              ],
+              "representation": "grouped",
+              "planned_wire_cost": 28.0,
+              "planned_geometric_price": 28.0,
+              "input_sha256": "b96e0ddbd4480eb4b509c62c8c7f19d8ae343b0724ef5a4654e923c8288590f9",
+              "authority": "NONE"
+            },
+            "purpose": "snapshot",
+            "candidates": [
+              {
+                "form": "LOCAL_REFLEX",
+                "estimated_tokens": 30,
+                "geometric_price": 0,
+                "direct_wire_cost": 0,
+                "excluded": []
+              }
+            ],
+            "token_ceiling": 7375,
+            "recommended_form": "LOCAL_REFLEX",
+            "refutation": {
+              "profile": "mantle-dual-bound-v1",
+              "scope": "all integer uses U >= 1 (unbounded)",
+              "requested_uses": 2,
+              "token_ceiling": 7375,
+              "all_routes_refuted": false,
+              "routes": {
+                "LOCAL_REFLEX": {
+                  "purpose_eligible": true,
+                  "refuted_at_uses": false,
+                  "max_feasible_uses": 491,
+                  "min_infeasible_uses": 492,
+                  "limiting_bound": "token_budget",
+                  "lower_bound_at_uses": 30,
+                  "upper_bound": 7375
+                }
+              },
+              "authority": "NONE"
+            },
+            "authority": "NONE",
+            "effects": [],
+            "basis": "separate geometric, direct fan-out and caller token budgets",
+            "sources": {
+              "hermes_parity": "admitted"
+            },
+            "profiles": {
+              "hermes_parity": {
+                "cardinalities": {
+                  "joint": 2,
+                  "output": 2,
+                  "state": 2
+                },
+                "nonzero_entries": 4,
+                "profile": "mantle-transition-v1",
+                "quotient_cardinalities": {
+                  "joint": 2,
+                  "output": 2,
+                  "state": 2
+                },
+                "quotient_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0",
+                "quotient_states": 2,
+                "shape": [
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                "transition_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0"
+              }
+            },
+            "role": "BODY",
+            "spec_sha256": "147a7184468bb5a121fe0453357f6cfc8001880e1738f4736a8e555668b2032e",
+            "planning_only": true
+          }
+        ]
+      },
+      "coordination_plan": {
+        "geometry": {
+          "profile": "mantle-sharing-v1",
+          "units": "bit_distance",
+          "uses": 1,
+          "matching_mode": "quotient",
+          "assumption": "same stream means identical reset, inputs and tick",
+          "separate": {
+            "geometric_price": 12.0,
+            "direct_wire_cost": 14.0
+          },
+          "grouped": {
+            "geometric_price": 6.0,
+            "direct_wire_cost": 7.0
+          },
+          "groups": [
+            {
+              "source": "host",
+              "targets": [
+                "copy",
+                "observer"
+              ],
+              "stream": "reset-1",
+              "capabilities": [
+                "hermes_parity"
+              ],
+              "transition_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0",
+              "field": "joint",
+              "hull": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  4
+                ]
+              ],
+              "half_perimeter": 6.0,
+              "cardinality": 2,
+              "log2_cardinality": 1.0,
+              "fixed_width_bits": 1,
+              "geometric_price": 6.0,
+              "direct_wire_cost": 7.0
+            }
+          ],
+          "representation": "grouped",
+          "planned_wire_cost": 7.0,
+          "planned_geometric_price": 6.0,
+          "input_sha256": "41264f26d45974a4a96d6395c2462d261ad4abd1e4c16b6dc9f3d374974b026e",
+          "authority": "NONE"
+        },
+        "purpose": "snapshot",
+        "candidates": [
+          {
+            "form": "LOCAL_REFLEX",
+            "estimated_tokens": 15,
+            "geometric_price": 0,
+            "direct_wire_cost": 0,
+            "excluded": []
+          },
+          {
+            "form": "PASSIVE_ENGRAM",
+            "estimated_tokens": 5,
+            "geometric_price": 6.0,
+            "direct_wire_cost": 7.0,
+            "excluded": []
+          }
+        ],
+        "token_ceiling": 7375,
+        "recommended_form": "PASSIVE_ENGRAM",
+        "refutation": {
+          "profile": "mantle-dual-bound-v1",
+          "scope": "all integer uses U >= 1 (unbounded)",
+          "requested_uses": 1,
+          "token_ceiling": 7375,
+          "all_routes_refuted": false,
+          "routes": {
+            "LOCAL_REFLEX": {
+              "purpose_eligible": true,
+              "refuted_at_uses": false,
+              "max_feasible_uses": 491,
+              "min_infeasible_uses": 492,
+              "limiting_bound": "token_budget",
+              "lower_bound_at_uses": 15,
+              "upper_bound": 7375
+            },
+            "PASSIVE_ENGRAM": {
+              "purpose_eligible": true,
+              "refuted_at_uses": false,
+              "max_feasible_uses": 1,
+              "min_infeasible_uses": 2,
+              "limiting_bound": "geometric_budget",
+              "lower_bound_at_uses": 6.0,
+              "upper_bound": 6
+            }
+          },
+          "authority": "NONE"
+        },
+        "authority": "NONE",
+        "effects": [],
+        "basis": "separate geometric, direct fan-out and caller token budgets",
+        "sources": {
+          "hermes_parity": "admitted"
+        },
+        "profiles": {
+          "hermes_parity": {
+            "cardinalities": {
+              "joint": 2,
+              "output": 2,
+              "state": 2
+            },
+            "nonzero_entries": 4,
+            "profile": "mantle-transition-v1",
+            "quotient_cardinalities": {
+              "joint": 2,
+              "output": 2,
+              "state": 2
+            },
+            "quotient_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0",
+            "quotient_states": 2,
+            "shape": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "transition_sha256": "62d005a2602819d0e54a9281351655514c6e3968fe28acaa966e34a510abc4c0"
+          }
+        },
+        "role": "BODY",
+        "spec_sha256": "8ffd1f2c94fdf22897f36687fef99e0ace6689c88eff49a5c20c25d7d960cd49",
+        "planning_only": true
+      },
+      "fragility_sunflowers_count": 5
+    },
+    "pseudopod_limb_cognition_synced": true
+  },
+  "repo_unmodified_git_clean": true
+}

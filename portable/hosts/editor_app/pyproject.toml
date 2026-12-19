@@ -1,0 +1,8 @@
+[project]
+name = "mantle-reference-editor"
+version = "0.1.0"
+description = "Reference UTF-8 document editor host preserving newlines, cancellations, and native save errors"
+requires-python = ">=3.11"
+
+[project.scripts]
+editor-host = "editor:main"

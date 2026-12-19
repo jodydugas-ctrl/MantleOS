@@ -1,0 +1,11 @@
+anchor CommitQueue 2.1
+input before Tokens
+input expected Index
+input observed Index
+input start Index
+input end Index
+input replacement Tokens
+let current match/1 before expected observed
+let after splice/1 current start end replacement
+let next revision/1 current after observed
+output after next

@@ -1,0 +1,7 @@
+anchor ReplaceRange 2.1
+input document Text
+input start Index
+input end Index
+input replacement Text
+let updated splice/1 document start end replacement
+output updated

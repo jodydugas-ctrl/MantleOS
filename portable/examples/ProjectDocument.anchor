@@ -1,0 +1,7 @@
+anchor ProjectDocument 2.1
+input text Text
+input baseline Text
+input current Index
+input zero Index
+let dirty revision/1 baseline text zero
+output text current dirty

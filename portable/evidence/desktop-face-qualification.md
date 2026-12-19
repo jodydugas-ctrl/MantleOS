@@ -1,0 +1,5 @@
+# 3.30 desktop Face and cadence qualification
+
+Production Notepad, native declarations, Heart, TheCompiler, Genesis, nine Elements and plan executor are unchanged. An alternate Tk qualification Face consumes existing declarations and the real-host reconstruction. Companion differential: 20 checkpoints of state, displayed text, selection, caret, title/status, Undo/Redo enablement, clipboard, file bytes, and dialog observation counts; actual Tk events, injected dialog replies. Both new Notepad tests and portable-only Face test pass; full Notepad development regression 330/330. Unknown browser/owner admission, generic UI generation and independent model interpretation remain open.
+
+T07 previously mixed wall-clock install origin with synthetic beat times. Pin origin to 1200 in the test only, preserve all original assertions, add exact next target, exact cadence boundary, unchanged last-natural timestamp for pain and exact missed count. Isolated test passes. No Heart change or waiver of T17. Historical reports preserved. See external release evidence for current acceptance and integrated test scope.

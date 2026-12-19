@@ -1,0 +1,16 @@
+{
+  "sites": {"host": [0, 0], "mirror": [3, 0], "observer": [0, 4]},
+  "indices": [
+    {"capability": "parity", "stream": "run-1", "field": "state", "source": "host", "targets": ["mirror", "observer"]},
+    {"capability": "parity", "stream": "run-1", "field": "output", "source": "host", "targets": ["mirror", "observer"]}
+  ],
+  "uses": 10,
+  "purpose": "snapshot",
+  "routes": {
+    "LOCAL_REFLEX": {"setup": 0, "per_use": 12},
+    "PASSIVE_ENGRAM": {"setup": 40, "per_use": 2}
+  },
+  "geometric_budget": 60,
+  "wire_budget": 70,
+  "token_budget": 150
+}
