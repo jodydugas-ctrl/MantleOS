@@ -3,7 +3,7 @@
   "files": {
     "docs/kpp.md": {
       "group": "generated-view",
-      "sha256": "26729abd4ff390b054d6c55b27934ebf87c5d1d05b1cc79bfe132d2b38babb1b",
+      "sha256": "34c1dd9a6442c21ced75cf1a88c8252faa59566979cef5071a63de5d006ba71f",
       "source": "src/mantleos/kpp/resources/SYSTEMS.md"
     },
     "src/mantleos/__init__.py": {
@@ -176,6 +176,71 @@
       "sha256": "891f2c3e02eaaba9cd16ec155dbee3f0ec65ca76774fa22d8ca5df8f727ae429",
       "source": "src/mantleos/anchors.py"
     },
+    "src/mantleos/anchors/count-four.anchor": {
+      "group": "implementation",
+      "sha256": "cd52d3d822d493d807aef7c5cab998bf0549a227b97d1b6ddb70d664b6c7af48",
+      "source": "src/mantleos/anchors/count-four.anchor"
+    },
+    "src/mantleos/anchors/echo.anchor": {
+      "group": "implementation",
+      "sha256": "8d00f1d749d2dec156e90a834f8c5d8cbf3ae08bfebb44d3aa0ea72758fd2892",
+      "source": "src/mantleos/anchors/echo.anchor"
+    },
+    "src/mantleos/anchors/fit.anchor": {
+      "group": "implementation",
+      "sha256": "682658ad3ff46ca41a956db4dc7f904e4cb5a6e08c01bff64dca30bff2ee5fc5",
+      "source": "src/mantleos/anchors/fit.anchor"
+    },
+    "src/mantleos/anchors/fourth.anchor": {
+      "group": "implementation",
+      "sha256": "1caf21cfb7d594d5b6473a951888d75d78ddbc50da522e0138273cd2e694745e",
+      "source": "src/mantleos/anchors/fourth.anchor"
+    },
+    "src/mantleos/anchors/freshness.anchor": {
+      "group": "implementation",
+      "sha256": "c26c2429d1773c8268987a75d4a7ee8429c40ccb0886161a8ea49a11678f43be",
+      "source": "src/mantleos/anchors/freshness.anchor"
+    },
+    "src/mantleos/anchors/inbox.anchor": {
+      "group": "implementation",
+      "sha256": "e42096efe1327fb2083249b9651925833b9e0102c68a10e7326ec7b7e46b5d80",
+      "source": "src/mantleos/anchors/inbox.anchor"
+    },
+    "src/mantleos/anchors/long-reset.anchor": {
+      "group": "implementation",
+      "sha256": "036c5628c94c109184d9cbc7e52abc52477fbfab442ec9f00a17253fb03192da",
+      "source": "src/mantleos/anchors/long-reset.anchor"
+    },
+    "src/mantleos/anchors/parity-xor.anchor": {
+      "group": "implementation",
+      "sha256": "dc45c34ea2af7b409423c49b64c4a82a931227fe2908afa753b71879a80347cd",
+      "source": "src/mantleos/anchors/parity-xor.anchor"
+    },
+    "src/mantleos/anchors/parity.anchor": {
+      "group": "implementation",
+      "sha256": "d5130291f0f5791cdce92733dce1cb7debbd7e2a260c4bb31fc4c299328de881",
+      "source": "src/mantleos/anchors/parity.anchor"
+    },
+    "src/mantleos/anchors/remember.anchor": {
+      "group": "implementation",
+      "sha256": "c2996d766aa98be4ac6ba117cd83efab1850abac3b7aad8cf12a036a92a85287",
+      "source": "src/mantleos/anchors/remember.anchor"
+    },
+    "src/mantleos/anchors/rhythm.anchor": {
+      "group": "implementation",
+      "sha256": "e3ad589a075393e5d6e12bfc49a9b2d8f2e299037c5fe33e89068a1a6a12f43b",
+      "source": "src/mantleos/anchors/rhythm.anchor"
+    },
+    "src/mantleos/anchors/route.anchor": {
+      "group": "implementation",
+      "sha256": "74efd0728d3651afaf0a6bf803ad8e5af3b71d58cf80973c8935d4a2b25c480a",
+      "source": "src/mantleos/anchors/route.anchor"
+    },
+    "src/mantleos/anchors/startle-reflex.anchor": {
+      "group": "implementation",
+      "sha256": "af89e65b2b282d9eaacbec5691317886fd0c7c0293fa8c02f519e574bf2c9d03",
+      "source": "src/mantleos/anchors/startle-reflex.anchor"
+    },
     "src/mantleos/app_assets/notepad.html": {
       "group": "implementation",
       "sha256": "8fa1e19fb3683e2ee20bdc1803624959fc11d3c4525cdc642df37a685efbcec9",
@@ -220,6 +285,36 @@
       "group": "implementation",
       "sha256": "088732b2e47aee65b0009f136ba563aeeb69770147d2c2a17b815dcc9664d712",
       "source": "src/mantleos/augmentation_host.py"
+    },
+    "src/mantleos/baker/__init__.py": {
+      "group": "implementation",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "src/mantleos/baker/__init__.py"
+    },
+    "src/mantleos/baker/binding.py": {
+      "group": "implementation",
+      "sha256": "a26ffee9098baa0e4702350f7614be12d017fcc57b9f70fe967947f6e33990ae",
+      "source": "src/mantleos/baker/binding.py"
+    },
+    "src/mantleos/baker/build.py": {
+      "group": "implementation",
+      "sha256": "3dcaf0336e59be8896ffc79dada6e236930c76684039a401eef191b1962a1bd4",
+      "source": "src/mantleos/baker/build.py"
+    },
+    "src/mantleos/baker/example.py": {
+      "group": "implementation",
+      "sha256": "508f26d3a855c1c09157a8027d4c7b0cf2eef3255fcdfdb69d4a47e6c117683b",
+      "source": "src/mantleos/baker/example.py"
+    },
+    "src/mantleos/baker/host.txt": {
+      "group": "implementation",
+      "sha256": "49b32803b6b48a8b1a62f770f5d79f7352ae89d838759dea0c0dc169387d11e2",
+      "source": "src/mantleos/baker/host.txt"
+    },
+    "src/mantleos/baker/sequence.py": {
+      "group": "implementation",
+      "sha256": "f73f3e21612fed1ca8744ae9903e1fff36e394e82f8656ae7c909e1a79a477a4",
+      "source": "src/mantleos/baker/sequence.py"
     },
     "src/mantleos/birth.py": {
       "group": "implementation",
@@ -268,7 +363,7 @@
     },
     "src/mantleos/console.py": {
       "group": "implementation",
-      "sha256": "425120a8f19bdb22337a8583577275ac9ce2715b40f7d4cc609811058cbfb835",
+      "sha256": "2789b9f236be8fb064a12860ccb6ef159e5f44c1f8ceee840ce5cb34f39d2114",
       "source": "src/mantleos/console.py"
     },
     "src/mantleos/continuity.py": {
@@ -305,6 +400,66 @@
       "group": "implementation",
       "sha256": "a261263f1a29b1c6b7c984e81b788f45c4fa987ddfe1bc680e692af5e757a543",
       "source": "src/mantleos/examples.py"
+    },
+    "src/mantleos/genesis/__init__.py": {
+      "group": "implementation",
+      "sha256": "93bc111f76df326c3b0848804401b804ce287f93e769e8edbff7b737f43248da",
+      "source": "src/mantleos/genesis/__init__.py"
+    },
+    "src/mantleos/genesis/anchor.py": {
+      "group": "implementation",
+      "sha256": "fadb194142870233c905cabdcd5f284c12ca210265057c20c74244d5bce4cccd",
+      "source": "src/mantleos/genesis/anchor.py"
+    },
+    "src/mantleos/genesis/audit.py": {
+      "group": "implementation",
+      "sha256": "b843c2f682fcf8c0e1f0037bb818a7852cb1284051eff63c665d9a4dbf78a93e",
+      "source": "src/mantleos/genesis/audit.py"
+    },
+    "src/mantleos/genesis/circuits.py": {
+      "group": "implementation",
+      "sha256": "78cc64303475b941952f473a99eab49d3fac1a52f8eeeeed5241efe80d25629a",
+      "source": "src/mantleos/genesis/circuits.py"
+    },
+    "src/mantleos/genesis/closure.py": {
+      "group": "implementation",
+      "sha256": "f1bd7e6918c3dd17fb0fd5413f9a13860851554bee9e6670d21efa145ef762db",
+      "source": "src/mantleos/genesis/closure.py"
+    },
+    "src/mantleos/genesis/continuity.py": {
+      "group": "implementation",
+      "sha256": "d05a971a6b3d5c2d1cf0ef679c78b4ff32faeaadfb3848cad1ca06f6d0a79603",
+      "source": "src/mantleos/genesis/continuity.py"
+    },
+    "src/mantleos/genesis/geometry.py": {
+      "group": "implementation",
+      "sha256": "fe871d23eae53e2cee64129e12775cf7f65a5162601446fe67245834802b611a",
+      "source": "src/mantleos/genesis/geometry.py"
+    },
+    "src/mantleos/genesis/immunity.py": {
+      "group": "implementation",
+      "sha256": "ad46ec3eb0455632e753ea9c1d1bf4f99b0cc4b2d7168728aef4b95bd61b41c2",
+      "source": "src/mantleos/genesis/immunity.py"
+    },
+    "src/mantleos/genesis/laws.py": {
+      "group": "implementation",
+      "sha256": "35669bdd0e5300740735bfb530c20e409f186f136b807fe10e0ec80d2a358776",
+      "source": "src/mantleos/genesis/laws.py"
+    },
+    "src/mantleos/genesis/membrane.py": {
+      "group": "implementation",
+      "sha256": "6c53eeeede83e9fb879bb823546f8a434b111f974397badafca93ef10764b028",
+      "source": "src/mantleos/genesis/membrane.py"
+    },
+    "src/mantleos/genesis/nucleus.py": {
+      "group": "implementation",
+      "sha256": "3c70936a1719ac0fcd406e599b83fdc7c8a7f3c81d0bf437b18a0190241bf82a",
+      "source": "src/mantleos/genesis/nucleus.py"
+    },
+    "src/mantleos/genesis/supply.py": {
+      "group": "implementation",
+      "sha256": "b6c3a5f1823b100a32d9c8d40c1587605c87caa4de7de4e3d47ad0443d045dcf",
+      "source": "src/mantleos/genesis/supply.py"
     },
     "src/mantleos/harness_adapter.py": {
       "group": "implementation",
@@ -378,7 +533,7 @@
     },
     "src/mantleos/kpp/anchor.py": {
       "group": "implementation",
-      "sha256": "09eeaf0a68efa55161d5afb387a82a5d5d540489c8c590dda1702c82b900af2f",
+      "sha256": "3b54a6bd678ff49be928c583f7d80febb1a82609592451da8dbd63521286db0d",
       "source": "src/mantleos/kpp/anchor.py"
     },
     "src/mantleos/kpp/artifacts.py": {
@@ -398,7 +553,7 @@
     },
     "src/mantleos/kpp/build.py": {
       "group": "implementation",
-      "sha256": "2402e75189ba167ae2be22b132f3362e47e2463362abafd9b492ae8ba9098198",
+      "sha256": "0e270b16623b257b41470d7384d13d073aa3c071d3df4d5c9e756f24ddd22b03",
       "source": "src/mantleos/kpp/build.py"
     },
     "src/mantleos/kpp/cells.py": {
@@ -408,7 +563,7 @@
     },
     "src/mantleos/kpp/cli.py": {
       "group": "implementation",
-      "sha256": "93fa5da5adb8bef6abd8289ddbeb35f1a41dde040ff160d7bbafee0bae97be89",
+      "sha256": "4a6e28a6bf3e507b7c0d9eb5df14e3622b6b0e7112cea15f766766efb04cfcab",
       "source": "src/mantleos/kpp/cli.py"
     },
     "src/mantleos/kpp/conformance.py": {
@@ -443,7 +598,7 @@
     },
     "src/mantleos/kpp/graph.py": {
       "group": "implementation",
-      "sha256": "4a4eaf302629097b60efa787284eb357c9942b9c95973ffe46c783654d1cf8ee",
+      "sha256": "f13505c7058147cd8461a1078b6d99d6d3d87667234c33c5b623e5c54a32f449",
       "source": "src/mantleos/kpp/graph.py"
     },
     "src/mantleos/kpp/gui.py": {
@@ -478,7 +633,7 @@
     },
     "src/mantleos/kpp/pantry.py": {
       "group": "implementation",
-      "sha256": "e0c48ecaa2c09c067267d09dab63f47e843c989eb14e41efe9cf1d407e0f7ebb",
+      "sha256": "94350fcc9a4d869258d1efa9ecf0671b8d2834faf3233cb5a74301ad19ffb8d9",
       "source": "src/mantleos/kpp/pantry.py"
     },
     "src/mantleos/kpp/pantry_index.py": {
@@ -538,12 +693,12 @@
     },
     "src/mantleos/kpp/resources/NEXT-LLM-HANDOFF.md": {
       "group": "implementation",
-      "sha256": "286ccc50de47280eb4577e7cc49d0d4626f2b6a016fdb6e938c6ffba68fe4332",
+      "sha256": "8d7e900bca7ababc349e44e3c2cc7f4667cc5e0dd905a8c4d28856c4d8c98f57",
       "source": "src/mantleos/kpp/resources/NEXT-LLM-HANDOFF.md"
     },
     "src/mantleos/kpp/resources/README.md": {
       "group": "implementation",
-      "sha256": "ee73ce5369855c69059f1d1400a601bc877303de7913409ac2d2ee136679a8ce",
+      "sha256": "c6115c766e4788bdb106d48c61cfe97f410e5b20a8d1baa26060ff7289a48f43",
       "source": "src/mantleos/kpp/resources/README.md"
     },
     "src/mantleos/kpp/resources/START-HERE.md": {
@@ -553,7 +708,7 @@
     },
     "src/mantleos/kpp/resources/SYSTEMS.md": {
       "group": "implementation",
-      "sha256": "26729abd4ff390b054d6c55b27934ebf87c5d1d05b1cc79bfe132d2b38babb1b",
+      "sha256": "34c1dd9a6442c21ced75cf1a88c8252faa59566979cef5071a63de5d006ba71f",
       "source": "src/mantleos/kpp/resources/SYSTEMS.md"
     },
     "src/mantleos/kpp/resources/THIRD-PARTY-NOTICES.md": {
@@ -573,7 +728,7 @@
     },
     "src/mantleos/kpp/resources/docs/ANCHOR-CODE-HANDOFF.md": {
       "group": "implementation",
-      "sha256": "3061483e160466429fc5ff8293a2ff401fb43ad15a9b7bdf88ba5c2bffba7f7f",
+      "sha256": "c0de634343849ae56e969472e3967337b719d32876dbcedf5385781b4f564242",
       "source": "src/mantleos/kpp/resources/docs/ANCHOR-CODE-HANDOFF.md"
     },
     "src/mantleos/kpp/resources/docs/ANCHOR-DECISION-BOOST.md": {
@@ -610,6 +765,11 @@
       "group": "implementation",
       "sha256": "6dd7e7e73c0bd73750ddd382cbc2a2a7cc6ff4e89b7acf0aa12a112096369f72",
       "source": "src/mantleos/kpp/resources/docs/ANCHOR-STUDIO.md"
+    },
+    "src/mantleos/kpp/resources/docs/APP.md": {
+      "group": "implementation",
+      "sha256": "dcf17ae0fe9f63b157df11aa22207adbaf891c7cb9374537334e0437f8371d9f",
+      "source": "src/mantleos/kpp/resources/docs/APP.md"
     },
     "src/mantleos/kpp/resources/docs/APPAI-ANTICIPATION.md": {
       "group": "implementation",
@@ -860,6 +1020,11 @@
       "group": "implementation",
       "sha256": "8887a8c18951d576b9b67869c6fae51e99f46cd6b88c34ea6f6ca91fff82e30b",
       "source": "src/mantleos/kpp/resources/docs/reflex-history/TEST-RECEIPT.json"
+    },
+    "src/mantleos/kpp/resources/examples/PocketPad.anchor.md": {
+      "group": "implementation",
+      "sha256": "122982714f219d4c9e0d361c3a93d3bc66fba622f790e9afb34eb865f75940a9",
+      "source": "src/mantleos/kpp/resources/examples/PocketPad.anchor.md"
     },
     "src/mantleos/kpp/resources/examples/README.md": {
       "group": "implementation",
@@ -2353,7 +2518,7 @@
     },
     "src/mantleos/kpp/satisfaction.py": {
       "group": "implementation",
-      "sha256": "acff6614b50e6502c1b4f4a288e18112e7a246bc74de1b371c76ec30c6b63168",
+      "sha256": "9370a9b55b09d7bfa24e3b990c98aed5bbc1753bf291e1f2aace663c8d065fc3",
       "source": "src/mantleos/kpp/satisfaction.py"
     },
     "src/mantleos/kpp/scanner.py": {
@@ -3371,6 +3536,11 @@
       "sha256": "bc62027d60e87bff7597cc8efd6ecdf79f032b62a1ac2b8ac3061d66380ae2ab",
       "source": "tests/test_augmentation.py"
     },
+    "tests/kpp/test_baked_app.py": {
+      "group": "tests",
+      "sha256": "904b610f143fe588f92d8e08e01aec221db995e2593c7f2b24aaa864f83b2a84",
+      "source": "tests/test_baked_app.py"
+    },
     "tests/kpp/test_build_loop.py": {
       "group": "tests",
       "sha256": "07996e270437952470cbd80e8eb7d6e01d7c88e2fce0592703a3cf5f0538c696",
@@ -3460,6 +3630,11 @@
       "group": "tests",
       "sha256": "a5731d43d0fc45a9ca3490c23852186e82585a53c0435956ba5147ef0d0bcdc7",
       "source": "tests/test_limbs.py"
+    },
+    "tests/kpp/test_nucleus.py": {
+      "group": "tests",
+      "sha256": "1d67afe91c2fbfd19a8826416e6bb3313ead67332b309c6d9fd4e20ecb6a0127",
+      "source": "tests/test_nucleus.py"
     },
     "tests/kpp/test_organs.py": {
       "group": "tests",
@@ -3657,10 +3832,10 @@
     "upstream/kpp-notices/THIRD-PARTY-NOTICES.md"
   ],
   "schema": "mantle.kpp-upstream/1",
-  "selection_digest": "afda62fe05a9b6c156692f77fb8663e24d8bdeb5d63dc8431d9e47d440f3b253",
-  "shared_source_digest": "3d1e19cd3f5e794e6f1a35e737f6295b8a3914a7dc9dde2266428d5ad46eacb8",
+  "selection_digest": "0bba6b8e69032a1c0da3cd5d7fafaee7c7d271e954a805ab2402b0d3be229e5e",
+  "shared_source_digest": "ad17fb3be990c22c1683b8c28c9c24f778298c02ec8efa556721a7c53f9f6a89",
   "upstream": {
-    "base_commit": "527183787402c2dcc2ad45529b2d651b6df63c1e",
+    "base_commit": "240b6466d9f1a51fcf188268ada7edd56d576210",
     "dirty": false,
     "official_url": "https://github.com/jodydugas-ctrl/Kitchen-Party-Protocol",
     "published_revision_verified": false,

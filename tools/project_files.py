@@ -82,9 +82,16 @@ def allowed(name):
     parts = name.split('/')
     if any(p in SKIP or p.endswith('.egg-info') for p in parts):
         return False
+    studio = parts[:2] == ['examples', 'anchorforge-studio']
+    if studio and (parts[2:3] == ['coverage'] or any(p.startswith('.env') for p in parts[2:-1])):
+        return False
+    if name == 'examples/anchorforge-studio/.env.example':
+        return True
     lowered = parts[-1].lower()
     if lowered in PRIVATE or lowered.startswith('.env') or lowered.endswith(('.vcw', '.rvcar', '.zip', '.jsonl', '.pyc', '.pyo')):
         return False
+    if studio and Path(name).suffix in ('.ts', '.tsx'):
+        return True
     if len(parts) == 1:
         return name in ROOT_FILES
     return parts[0] in TREES and (Path(name).suffix.lower() in EXTENSIONS

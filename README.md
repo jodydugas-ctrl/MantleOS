@@ -1,5 +1,14 @@
 # MantleOS
 
+[Self-contained Anchor apps](src/mantleos/kpp/resources/docs/APP.md) · [PocketPad](src/mantleos/kpp/resources/examples/PocketPad.anchor.md)
+
+Default finite app delivery is a runnable `Name.anchor.md`. With MantleOS installed,
+run `mantleos app demo` in a new directory, then `python3 -I PocketPad.anchor.md --verify`.
+Omit `--verify` to open the Tk editor. Snapshots last only for the session.
+Run `mantleos app verify FILE` before executing a received app. A successful
+rebuild checks integrity and behavior against the supplied recipe and grants no authority.
+Explicit Canvas and blueprint recipes keep their own profiles.
+
 **Build living software. Give it a competent Body before attaching a MIND.**
 
 This is the current MantleOS experimental testbed, prepared from the verified
